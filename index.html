@@ -122,7 +122,9 @@ section { padding: 5rem 2rem; }
 .section-inner { max-width: 1100px; margin: 0 auto; }
 .section-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--teal); letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 0.5rem; }
 .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--white); margin-bottom: 1rem; line-height: 1.2; }
-.section-desc { color: var(--text2); font-size: 1rem; max-width: 600px; margin-bottom: 3rem; }
+.pub-totals { display:flex; flex-wrap:wrap; gap:0.8rem 2.5rem; margin:0.4rem 0 1.6rem; }
+.pub-totals .pt { font-family:'DM Mono',monospace; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+.pub-totals .pt b { font-family:'DM Serif Display',serif; font-size:1.6rem; color:var(--teal); font-weight:400; margin-left:0.4rem; letter-spacing:0; }.section-desc { color: var(--text2); font-size: 1rem; max-width: 600px; margin-bottom: 3rem; }
 
 /* SLIDERS */
 .slider-wrapper { overflow: hidden; position: relative; margin: 0 -2rem; padding: 1rem 0; }
@@ -613,6 +615,14 @@ html[data-theme="light"] iframe[src*="maps.google.com"] { filter: none; }
       <div class="section-label">Research Output</div>
       <h2 class="section-title">Publications</h2>
      </div>
+
+<!-- Publication totals -->
+<div class="pub-totals reveal">
+  <div class="pt">Total publications<b>11</b></div>
+  <div class="pt">Q1<b>10</b></div>
+  <div class="pt">Q2<b>1</b></div>
+  <div class="pt">First author<b>5</b></div>
+</div>
 
 <div class="pub-journal-summary reveal">
   <div class="journal-pill">Science of the Total Environment &nbsp;<span>CiteScore 18.8</span>&nbsp; Q1 &nbsp;·&nbsp; <span>3 papers</span></div>
