@@ -125,6 +125,8 @@ section { padding: 5rem 2rem; }
 .pub-totals { display:flex; flex-wrap:wrap; gap:1rem 3rem; margin:0.6rem 0 2rem; }
 .pub-totals .pt { font-family:'DM Serif Display',serif; font-size:1.8rem; line-height:1.2; color:var(--teal); }
 .pub-totals .pt b { font-family:inherit; font-size:inherit; font-weight:400; color:inherit; margin-left:0.5rem; }
+.pub-hint { display:flex; align-items:center; gap:0.7rem; margin:1.6rem 0 1.4rem; font-family:'DM Mono',monospace; font-size:0.95rem; letter-spacing:0.08em; color:var(--teal); }
+.pub-hint svg { width:1.4rem; height:1.4rem; flex-shrink:0; stroke:var(--teal); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   
 /* SLIDERS */
 .slider-wrapper { overflow: hidden; position: relative; margin: 0 -2rem; padding: 1rem 0; }
@@ -632,6 +634,16 @@ html[data-theme="light"] iframe[src*="maps.google.com"] { filter: none; }
   <div class="journal-pill">Ecohydrology &amp; Hydrobiology &nbsp;<span>IF 2.8</span>&nbsp; Q1 &nbsp;·&nbsp; <span>1 paper</span></div>
   <div class="journal-pill">Urban Water Journal &nbsp;<span>IF 1.9</span>&nbsp; Q2 &nbsp;·&nbsp; <span>1 paper</span></div>
   <div class="journal-pill">International Journal of Climatology &nbsp;<span>IF 3.2</span>&nbsp; Q1 &nbsp;·&nbsp; <span>1 paper</span></div>
+</div>
+
+<!-- Hint line above the paper cards -->
+<div class="pub-hint reveal">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+    <path d="M14 3v5h5"/>
+    <path d="M9 13h6M9 17h6"/>
+  </svg>
+  <span>Click to read entire paper</span>
 </div>
 
     <div class="pub-cards-grid reveal">
