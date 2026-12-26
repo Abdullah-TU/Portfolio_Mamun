@@ -7,10 +7,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #ffffff; --bg2: #f6f6f5; --teal: #1f6f5c; --teal2: #1f6f5c;
-  --blue: #1f6f5c; --muted: #6b6b6b; --text: #262626; --text2: #444444;
-  --white: #141414; --card: #ffffff; --border: #e3e3e0;
-  --glow: 0 4px 16px rgba(0,0,0,0.06);
+  --bg: #ffffff; --bg2: #f6f6f5; --teal: #0ef4c8; --teal2: #07c4a0;
+  --blue: #1a8fff; --muted: #6b6b6b; --text: #262626; --text2: #444444;
+  --white: #141414; --card: #ffffff; --border: #b4bbb8;
+  --glow: 0 4px 16px rgba(0,0,0,0.08);
 }
 
 /* ═══════════════════════════════════
@@ -77,7 +77,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; j
   height: 22px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--teal), var(--blue));
-  box-shadow: 0 0 10px rgba(31,111,92,0.45);
+  box-shadow: 0 0 10px rgba(14,244,200,0.45);
   transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), background 0.3s ease;
 }
 .theme-toggle[aria-pressed="true"] .theme-toggle-thumb { transform: translateX(30px); }
@@ -87,8 +87,8 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; j
 
 /* HERO */
 .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 6rem 2rem 4rem; }
-.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(31,111,92,0.06) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 20% 80%, rgba(31,111,92,0.05) 0%, transparent 60%); }
-.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(31,111,92,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(31,111,92,0.03) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent); }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(14,244,200,0.06) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 20% 80%, rgba(26,143,255,0.05) 0%, transparent 60%); }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(14,244,200,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(14,244,200,0.03) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent); }
 .hero-content { position: relative; max-width: 900px; text-align: center; animation: fadeUp 1s ease both; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--teal); letter-spacing: 0.25em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
@@ -98,10 +98,10 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 999; display: flex; j
 .hero-tagline { font-size: 1.15rem; color: var(--text2); margin-bottom: 0.8rem; }
 .hero-location { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 2.5rem; }
 .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-bottom: 2.8rem; }
-.badge { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; padding: 0.35rem 0.9rem; border-radius: 2px; border: 1px solid var(--border); color: var(--text2); background: rgba(31,111,92,0.04); text-transform: uppercase; }
+.badge { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; padding: 0.35rem 0.9rem; border-radius: 2px; border: 1px solid var(--border); color: var(--text2); background: rgba(14,244,200,0.04); text-transform: uppercase; }
 .hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.btn-primary { padding: 0.85rem 2.2rem; background: var(--teal); color: #ffffff; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 3px; transition: all 0.2s; }
-.btn-primary:hover { background: var(--teal2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31,111,92,0.25); }
+.btn-primary { padding: 0.85rem 2.2rem; background: var(--teal); color: #04140f; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 3px; transition: all 0.2s; }
+.btn-primary:hover { background: var(--teal2); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(14,244,200,0.25); }
 .btn-ghost { padding: 0.85rem 2.2rem; border: 1px solid var(--border); color: var(--text2); font-weight: 500; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border-radius: 3px; transition: all 0.2s; }
 .btn-ghost:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
 
@@ -147,7 +147,7 @@ section { padding: 5rem 2rem; }
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem 1rem;
-  background: rgba(31,111,92,0.05);
+  background: rgba(14,244,200,0.05);
   border: 1px solid var(--border);
   border-radius: 4px;
   font-family: 'DM Mono', monospace;
@@ -176,8 +176,8 @@ section { padding: 5rem 2rem; }
   overflow: hidden;
   transition: border-color 0.3s;
 }
-.pub-item:hover { border-color: rgba(31,111,92,0.3); }
-.pub-item.open { border-color: rgba(31,111,92,0.4); }
+.pub-item:hover { border-color: rgba(14,244,200,0.3); }
+.pub-item.open { border-color: rgba(14,244,200,0.4); }
 
 .pub-header {
   display: flex;
@@ -190,7 +190,7 @@ section { padding: 5rem 2rem; }
 .pub-num {
   font-family: 'DM Serif Display', serif;
   font-size: 2rem;
-  color: rgba(31,111,92,0.2);
+  color: rgba(14,244,200,0.2);
   line-height: 1;
   flex-shrink: 0;
   width: 2.2rem;
@@ -213,9 +213,9 @@ section { padding: 5rem 2rem; }
   border-radius: 2px;
   text-transform: uppercase;
 }
-.pub-tag.journal { background: rgba(31,111,92,0.08); color: var(--teal); }
-.pub-tag.year   { background: rgba(31,111,92,0.08); color: var(--blue); }
-.pub-tag.q1     { background: rgba(31,111,92,0.15); color: var(--teal); border: 1px solid rgba(31,111,92,0.3); }
+.pub-tag.journal { background: rgba(14,244,200,0.08); color: var(--teal); }
+.pub-tag.year   { background: rgba(26,143,255,0.08); color: var(--blue); }
+.pub-tag.q1     { background: rgba(14,244,200,0.15); color: var(--teal); border: 1px solid rgba(14,244,200,0.3); }
 .pub-tag.if     { background: rgba(255,255,255,0.04); color: var(--muted); }
 .pub-header-title {
   font-size: 0.95rem;
@@ -241,7 +241,7 @@ section { padding: 5rem 2rem; }
   transition: all 0.3s;
   margin-top: 2px;
 }
-.pub-item.open .pub-toggle { background: rgba(31,111,92,0.1); transform: rotate(45deg); }
+.pub-item.open .pub-toggle { background: rgba(14,244,200,0.1); transform: rotate(45deg); }
 
 /* Card body (expandable) */
 .pub-body {
@@ -279,7 +279,7 @@ section { padding: 5rem 2rem; }
 .pub-contribution {
   font-size: 0.8rem;
   color: var(--text);
-  background: rgba(31,111,92,0.04);
+  background: rgba(14,244,200,0.04);
   border-left: 2px solid var(--teal);
   padding: 0.6rem 0.9rem;
   border-radius: 0 4px 4px 0;
@@ -294,7 +294,7 @@ section { padding: 5rem 2rem; }
   padding: 0.3rem 0 0.3rem 1.2rem;
   position: relative;
   line-height: 1.6;
-  border-bottom: 1px solid rgba(31,111,92,0.04);
+  border-bottom: 1px solid rgba(14,244,200,0.04);
 }
 .pub-highlights li::before { content: '◆'; position: absolute; left: 0; color: var(--teal); font-size: 0.5rem; top: 0.5rem; }
 .pub-doi-link {
@@ -306,7 +306,7 @@ section { padding: 5rem 2rem; }
   color: var(--blue);
   text-decoration: none;
   padding: 0.5rem 1rem;
-  border: 1px solid rgba(31,111,92,0.3);
+  border: 1px solid rgba(26,143,255,0.3);
   border-radius: 3px;
   transition: all 0.2s;
 }
@@ -327,12 +327,12 @@ section { padding: 5rem 2rem; }
 .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
 .project-card { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 1.8rem; text-decoration: none; display: block; transition: all 0.3s; position: relative; overflow: hidden; }
 .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--teal), transparent); transform: scaleX(0); transition: transform 0.3s; }
-.project-card:hover { border-color: rgba(31,111,92,0.25); transform: translateY(-3px); box-shadow: var(--glow); }
+.project-card:hover { border-color: rgba(14,244,200,0.25); transform: translateY(-3px); box-shadow: var(--glow); }
 .project-card:hover::after { transform: scaleX(1); }
 .project-icon { font-size: 1.8rem; margin-bottom: 1rem; }
 .project-name { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
 .project-desc { font-size: 0.8rem; color: var(--text2); line-height: 1.6; margin-bottom: 1rem; }
-.project-tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.62rem; padding: 0.2rem 0.6rem; background: rgba(31,111,92,0.07); color: var(--teal); border-radius: 2px; margin-right: 0.4rem; margin-bottom: 0.3rem; }
+.project-tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.62rem; padding: 0.2rem 0.6rem; background: rgba(14,244,200,0.07); color: var(--teal); border-radius: 2px; margin-right: 0.4rem; margin-bottom: 0.3rem; }
 .project-arrow { display: inline-block; color: var(--teal); font-size: 0.8rem; margin-top: 0.5rem; transition: transform 0.2s; }
 .project-card:hover .project-arrow { transform: translateX(4px); }
 
@@ -340,7 +340,7 @@ section { padding: 5rem 2rem; }
 .exp-timeline { position: relative; }
 .exp-timeline::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, var(--teal), transparent); }
 .exp-item { padding-left: 2.5rem; margin-bottom: 2.5rem; position: relative; }
-.exp-dot { position: absolute; left: 0; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg2); border: 2px solid var(--teal); box-shadow: 0 0 12px rgba(31,111,92,0.4); }
+.exp-dot { position: absolute; left: 0; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg2); border: 2px solid var(--teal); box-shadow: 0 0 12px rgba(14,244,200,0.4); }
 .exp-period { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--teal); letter-spacing: 0.08em; margin-bottom: 0.3rem; }
 .exp-title { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
 .exp-company { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.8rem; }
@@ -412,7 +412,7 @@ section { padding: 5rem 2rem; }
   font-family: 'DM Mono', monospace;
   font-size: 0.55rem;
   padding: 0.15rem 0.45rem;
-  background: rgba(31,111,92,0.08);
+  background: rgba(14,244,200,0.08);
   color: var(--teal);
   border-radius: 2px;
   margin-top: 0.4rem;
@@ -447,8 +447,9 @@ footer span { color: var(--teal); }
 .art-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
 .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 1rem; }
 .book-grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); }
-/* Plain background at the top */
+/* White page: plain top, and lighter lines around the small skill tags so the big boxes stand out */
 .hero-bg, .hero-grid { display: none; }
+.skill-chip { border-color: #e2e5e4; }
 </style>
 </head>
 <body>
@@ -480,7 +481,7 @@ footer span { color: var(--teal); }
   <div class="hero-grid"></div>
   <div class="hero-content">
     <img src="https://avatars.githubusercontent.com/u/16822543?v=4" alt="Md. Abdullah-Al Mamun"
-         style="width:140px;height:140px;border-radius:50%;border:3px solid #1f6f5c;object-fit:cover;margin-bottom:1.5rem;box-shadow:0 0 28px rgba(31,111,92,0.35);">
+         style="width:140px;height:140px;border-radius:50%;border:3px solid #0ef4c8;object-fit:cover;margin-bottom:1.5rem;box-shadow:0 0 28px rgba(14,244,200,0.35);">
     <div class="hero-eyebrow">Data Scientist &amp; Researcher</div>
     <h1 class="hero-name" style="font-size:clamp(2rem,5vw,4rem);white-space:nowrap;">Md. <span>Abdullah</span>-Al Mamun</h1>
     <p class="hero-tagline">Machine Learning · Deep Learning · Artificial Intelligence · Explainable ML</p>
@@ -753,7 +754,7 @@ footer span { color: var(--teal); }
             <div class="pub-meta">
               <span class="pub-tag journal">Urban Water Journal</span>
               <span class="pub-tag year">2026</span>
-              <span class="pub-tag q1" style="background:rgba(31,111,92,0.15);color:var(--blue);border-color:rgba(31,111,92,0.3);">Q2</span>
+              <span class="pub-tag q1" style="background:rgba(26,143,255,0.15);color:var(--blue);border-color:rgba(26,143,255,0.3);">Q2</span>
               <span class="pub-tag if">IF 1.9</span>
             </div>
             <div class="pub-header-title">Hybrid ensemble machine learning for groundwater level prediction in data-scarce northern Bangladesh.</div>
@@ -1393,7 +1394,7 @@ footer span { color: var(--teal); }
       <h2 class="section-title">
         <img src="https://raw.githubusercontent.com/Abdullah-TU/Images-for-Other-Files/main/mybookelf.png" 
              alt="Bookshelf" 
-             style="height:1.2em;width:auto;vertical-align:-0.2em;margin-right:0.5rem;filter:drop-shadow(0 0 8px rgba(31,111,92,0.3));">
+             style="height:1.2em;width:auto;vertical-align:-0.2em;margin-right:0.5rem;filter:drop-shadow(0 0 8px rgba(14,244,200,0.3));">
         Reading Shelf
       </h2>
     </div>
@@ -1417,10 +1418,10 @@ footer span { color: var(--teal); }
 
         <a href="mailto:md.abdullah.al.mamun.tu@gmail.com"
            style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text2);transition:all 0.2s;"
-           onmouseover="this.style.borderColor='#1f6f5c';this.style.color='#1f6f5c'"
-           onmouseout="this.style.borderColor='#e3e3e0';this.style.color='#444444'">
+           onmouseover="this.style.borderColor='#0ef4c8';this.style.color='#0ef4c8'"
+           onmouseout="this.style.borderColor='#b4bbb8';this.style.color='#444444'">
           <span style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f5c" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ef4c8" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
           </span>
           <div>
             <div style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--teal);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.15rem;">Email</div>
@@ -1430,7 +1431,7 @@ footer span { color: var(--teal); }
 
         <div style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:6px;color:var(--text2);">
           <span style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1f6f5c" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0ef4c8" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
           </span>
           <div>
             <div style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--teal);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.15rem;">Location</div>
@@ -1440,10 +1441,10 @@ footer span { color: var(--teal); }
 
         <a href="https://github.com/Abdullah-TU" target="_blank"
            style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text2);transition:all 0.2s;"
-           onmouseover="this.style.borderColor='#1f6f5c';this.style.color='#1f6f5c'"
-           onmouseout="this.style.borderColor='#e3e3e0';this.style.color='#444444'">
+           onmouseover="this.style.borderColor='#0ef4c8';this.style.color='#0ef4c8'"
+           onmouseout="this.style.borderColor='#b4bbb8';this.style.color='#444444'">
           <span style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">
-            <svg width="22" height="22" viewBox="0 0 16 16" fill="#1f6f5c"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 16 16" fill="#0ef4c8"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           </span>
           <div>
             <div style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--teal);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.15rem;">GitHub</div>
@@ -1453,10 +1454,10 @@ footer span { color: var(--teal); }
 
         <a href="https://www.linkedin.com/in/md-abdullah-al-mamun-a23416b8/" target="_blank"
            style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text2);transition:all 0.2s;"
-           onmouseover="this.style.borderColor='#1f6f5c';this.style.color='#1f6f5c'"
-           onmouseout="this.style.borderColor='#e3e3e0';this.style.color='#444444'">
+           onmouseover="this.style.borderColor='#0ef4c8';this.style.color='#0ef4c8'"
+           onmouseout="this.style.borderColor='#b4bbb8';this.style.color='#444444'">
           <span style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#1f6f5c"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0ef4c8"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           </span>
           <div>
             <div style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--teal);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.15rem;">LinkedIn</div>
@@ -1466,10 +1467,10 @@ footer span { color: var(--teal); }
 
         <a href="https://scholar.google.com/citations?user=6iTitIQAAAAJ" target="_blank"
            style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text2);transition:all 0.2s;"
-           onmouseover="this.style.borderColor='#1f6f5c';this.style.color='#1f6f5c'"
-           onmouseout="this.style.borderColor='#e3e3e0';this.style.color='#444444'">
+           onmouseover="this.style.borderColor='#0ef4c8';this.style.color='#0ef4c8'"
+           onmouseout="this.style.borderColor='#b4bbb8';this.style.color='#444444'">
           <span style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#1f6f5c"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#0ef4c8"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 10a8 8 0 0 1 7.162 3.44L24 9.5z"/></svg>
           </span>
           <div>
             <div style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--teal);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.15rem;">Google Scholar</div>
@@ -1479,10 +1480,10 @@ footer span { color: var(--teal); }
 
         <a href="https://orcid.org/0009-0001-6749-9171" target="_blank"
            style="display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--card);border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text2);transition:all 0.2s;"
-           onmouseover="this.style.borderColor='#1f6f5c';this.style.color='#1f6f5c'"
-           onmouseout="this.style.borderColor='#e3e3e0';this.style.color='#444444'">
+           onmouseover="this.style.borderColor='#0ef4c8';this.style.color='#0ef4c8'"
+           onmouseout="this.style.borderColor='#b4bbb8';this.style.color='#444444'">
           <span style="flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;">
-            <svg width="22" height="22" viewBox="0 0 256 256" fill="#1f6f5c"><path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-122c-5 0-9-4-9-9s4-9 9-9 9 4 9 9-4 9-9 9zm113.1 122h-15.4v-55.9c0-13.2-5-21.4-16.2-21.4-9 0-14.3 6-16.6 11.8-.9 2.1-1 5-1 7.9v57.5h-15.4s.2-93.3 0-103h15.4v14.6c2-6.2 12.9-15.5 29.8-15.5 21.8 0 35.4 14.2 35.4 44.7v59.3z"/></svg>
+            <svg width="22" height="22" viewBox="0 0 256 256" fill="#0ef4c8"><path d="M128 0C57.3 0 0 57.3 0 128s57.3 128 128 128 128-57.3 128-128S198.7 0 128 0zM86.3 186.2H70.9V79.1h15.4v107.1zm-7.7-122c-5 0-9-4-9-9s4-9 9-9 9 4 9 9-4 9-9 9zm113.1 122h-15.4v-55.9c0-13.2-5-21.4-16.2-21.4-9 0-14.3 6-16.6 11.8-.9 2.1-1 5-1 7.9v57.5h-15.4s.2-93.3 0-103h15.4v14.6c2-6.2 12.9-15.5 29.8-15.5 21.8 0 35.4 14.2 35.4 44.7v59.3z"/></svg>
           </span>
           <div>
             <div style="font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--teal);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.15rem;">ORCID</div>
