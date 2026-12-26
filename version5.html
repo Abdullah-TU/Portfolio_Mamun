@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md. Abdullah-Al Mamun — Data Scientist &amp; Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Colours: warm paper, deep pine, your bright mint, and coral for contrast */
+:root{--paper:#fbfaf6;--sand:#f1eee6;--ink:#15201c;--soft:#56625d;--line:#d9d5ca;--pine:#0e3a31;--mint:#0ef4c8;--water:#12b39a;--flood:#f2a93b;--coast:#ef6a4c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,.big,.yr{font-family:Fraunces,Georgia,serif;font-weight:600}
+h3{font-size:1.02rem;line-height:1.4}
+nav{position:sticky;top:0;z-index:9;background:rgba(251,250,246,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:.2rem 1.6rem;flex-wrap:wrap;padding:1rem}
+nav a{text-decoration:none;font-weight:700;font-size:.86rem}
+nav a:hover{box-shadow:0 .45em 0 -.2em var(--mint)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+/* Hero */
+header{position:relative;overflow:hidden;background:var(--pine);color:#fff}
+header svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--mint);stroke-width:1;opacity:.17}
+header .wrap{position:relative;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;padding-top:5rem;padding-bottom:5rem}
+header h1{font-size:clamp(2.2rem,4.8vw,3.8rem);line-height:1.04;letter-spacing:-.02em}
+header h1 em{color:var(--mint);font-weight:500}
+header .role{font-size:1.2rem;margin:1rem 0 .3rem}
+header .fields{color:#b9d3cc}
+header img{width:230px;height:230px;border-radius:50%;object-fit:cover;border:5px solid var(--mint)}
+.links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+.links a{text-decoration:none;font-weight:700;font-size:.85rem;padding:.65rem 1.2rem;border:1.5px solid rgba(255,255,255,.45);border-radius:99px}
+.links a:first-child{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.links a:hover{border-color:var(--mint)}
+/* Sections */
+section{padding:4.5rem 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--sand)}
+h2{font-size:clamp(2rem,4vw,2.7rem);margin-bottom:2rem;display:inline-block;background:linear-gradient(var(--mint),var(--mint)) left 88%/100% .24em no-repeat;line-height:1.2}
+.where{font-weight:700;color:var(--pine);font-size:.92rem}
+ul{list-style:none}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.edu article{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--pine);border-radius:14px;padding:1.5rem}
+.edu article:nth-child(2){border-top-color:var(--water)}.edu article:nth-child(3){border-top-color:var(--coast)}
+.edu .big{font-size:2.6rem;line-height:1.1;margin-bottom:.6rem}
+.edu p{margin-top:.5rem;font-size:.9rem;color:var(--soft)}
+.edu p.where{color:var(--pine)}
+.row{display:grid;grid-template-columns:230px 1fr;gap:1rem;padding:1.1rem 0;border-top:1.5px solid var(--line)}
+.row ul{display:flex;flex-wrap:wrap;gap:.5rem}
+.row li{background:#fff;border:1px solid var(--line);border-radius:99px;padding:.2rem .9rem;font-size:.88rem}
+/* Research: chart, filters, papers */
+.overview{display:flex;flex-wrap:wrap;gap:2rem 3rem;align-items:flex-end;margin-bottom:2rem}
+.chart{display:flex;gap:.9rem;align-items:flex-end}
+.col{text-align:center;font-size:.78rem;color:var(--soft)}
+.stack{display:flex;flex-direction:column-reverse;gap:3px;margin-bottom:.4rem}
+.stack i{display:block;width:40px;height:15px;border-radius:3px}
+i.water{background:var(--water)}i.flood{background:var(--flood)}i.coast{background:var(--coast)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.filters button{font:700 .84rem Manrope,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:.5rem 1rem;cursor:pointer}
+.filters button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.filters i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.45rem}
+.paper{background:#fff;border:1.5px solid var(--line);border-left:7px solid var(--water);border-radius:12px;margin-bottom:.8rem}
+.paper.flood{border-left-color:var(--flood)}.paper.coast{border-left-color:var(--coast)}
+.paper[hidden]{display:none}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:4.2rem 1fr 2rem;gap:1rem;padding:1.2rem;align-items:start}
+summary::-webkit-details-marker{display:none}
+.yr{font-size:1.25rem}
+.ttl{display:block;font-weight:700;line-height:1.45}
+.meta{display:block;font-size:.84rem;color:var(--soft);margin-top:.35rem}
+.plus{width:2rem;height:2rem;border-radius:50%;background:var(--sand);position:relative}
+.plus::after{content:"+";position:absolute;inset:0;display:grid;place-items:center;font-size:1.3rem}
+details[open] .plus{background:var(--mint)}details[open] .plus::after{content:"−"}
+.body{border-top:1.5px solid var(--line);padding:1.5rem;font-size:.92rem}
+.body>div{margin-bottom:1.5rem}
+.pub-section-label{font-weight:700;color:var(--pine);margin:1rem 0 .4rem}
+.body ul{list-style:disc;padding-left:1.2rem}
+.body img{max-width:100%;height:auto;border-radius:8px}
+.body iframe{width:100%;height:640px;border:1.5px solid var(--line);border-radius:8px}
+.pub-img-caption{font-size:.8rem;color:var(--soft)}
+/* Experience */
+.exp article{display:grid;grid-template-columns:230px 1fr;gap:1rem;padding:1.5rem 0;border-top:1.5px solid var(--line)}
+.when{font-family:Fraunces,serif;font-size:1.05rem}
+.exp ul{list-style:disc;padding-left:1.1rem;color:var(--soft);margin-top:.5rem;font-size:.93rem}
+/* Projects and CV */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem}
+.cards a,.cv a{display:block;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:1.4rem;transition:transform .15s,border-color .15s}
+.cards a:hover,.cv a:hover{transform:translateY(-3px);border-color:var(--ink)}
+.cards p{font-size:.9rem;color:var(--soft);margin-top:.5rem}
+.cards .tags{font-weight:700;color:var(--pine);font-size:.78rem}
+.cv{display:flex;flex-wrap:wrap;gap:1.1rem}
+.cv a{flex:1 1 280px;display:flex;justify-content:space-between;align-items:center;background:var(--pine);border-color:var(--pine);color:#fff}
+.cv span{color:var(--mint);font-weight:700}
+/* Hobby and reading: still pictures */
+.art{columns:4 220px;column-gap:1rem}
+figure{break-inside:avoid;margin-bottom:1rem;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.5rem}
+figure img{display:block;width:100%;border-radius:7px}
+figcaption{font-size:.82rem;color:var(--soft);padding:.45rem .2rem 0}
+.more{display:inline-block;margin-top:1rem;font-weight:700}
+.books{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem}
+.books img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px 8px 8px 4px;box-shadow:0 8px 18px rgba(21,32,28,.18)}
+/* Contact */
+footer{background:var(--pine);color:#fff;padding:4.5rem 0 2.5rem}
+footer h2{background:none;color:var(--mint)}
+footer .mail{display:block;font-family:Fraunces,serif;font-size:clamp(1.1rem,3.6vw,2rem);word-break:break-all;margin:1rem 0}
+footer .links a:first-child{background:none;color:#fff;border-color:rgba(255,255,255,.45)}
+@media(max-width:760px){
+ header .wrap{grid-template-columns:1fr;gap:2rem;padding-top:3rem;padding-bottom:3rem}
+ header img{width:150px;height:150px;order:-1}
+ .row,.exp article{grid-template-columns:1fr;gap:.4rem}
+ summary{grid-template-columns:1fr 2rem}.yr{grid-column:1/-1}
+ .books{grid-template-columns:repeat(3,1fr)}
+ nav{position:static}
+}
+</style>
+</head>
+<body>
+<nav><a href="#education">Education</a><a href="#skills">Skills</a><a href="#publications">Research</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#hobby">Hobby</a><a href="#bookshelf">Reading</a><a href="#contact">Contact</a></nav>
+<header>
+<svg viewBox="0 0 1220 520" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L0 40.0 L12 43.5 L24 47.0 L36 50.2 L48 53.3 L60 56.1 L72 58.5 L84 60.5 L96 62.1 L108 63.3 L120 64.1 L132 64.4 L144 64.4 L156 63.9 L168 63.2 L180 62.2 L192 61.0 L204 59.7 L216 58.3 L228 56.9 L240 55.6 L252 54.3 L264 53.3 L276 52.4 L288 51.7 L300 51.2 L312 50.9 L324 50.9 L336 51.0 L348 51.2 L360 51.5 L372 51.9 L384 52.2 L396 52.4 L408 52.6 L420 52.5 L432 52.1 L444 51.5 L456 50.6 L468 49.3 L480 47.7 L492 45.8 L504 43.5 L516 40.9 L528 38.1 L540 35.1 L552 32.0 L564 28.8 L576 25.7 L588 22.6 L600 19.8 L612 17.1 L624 14.8 L636 12.8 L648 11.3 L660 10.2 L672 9.6 L684 9.5 L696 9.8 L708 10.6 L720 11.9 L732 13.5 L744 15.4 L756 17.6 L768 20.0 L780 22.5 L792 25.1 L804 27.6 L816 30.1 L828 32.4 L840 34.5 L852 36.4 L864 38.0 L876 39.3 L888 40.4 L900 41.2 L912 41.7 L924 42.1 L936 42.3 L948 42.3 L960 42.3 L972 42.3 L984 42.3 L996 42.5 L1008 42.7 L1020 43.2 L1032 43.9 L1044 44.9 L1056 46.1 L1068 47.6 L1080 49.3 L1092 51.2 L1104 53.2 L1116 55.4 L1128 57.6 L1140 59.9 L1152 62.0 L1164 64.0 L1176 65.7 L1188 67.2 L1200 68.4 L1212 69.1"/><path d="M0 74 L0 93.1 L12 95.3 L24 97.2 L36 98.6 L48 99.6 L60 100.1 L72 100.2 L84 99.9 L96 99.3 L108 98.3 L120 97.0 L132 95.6 L144 94.0 L156 92.4 L168 90.7 L180 89.1 L192 87.7 L204 86.3 L216 85.2 L228 84.3 L240 83.6 L252 83.2 L264 82.9 L276 82.8 L288 82.9 L300 83.1 L312 83.3 L324 83.5 L336 83.6 L348 83.6 L360 83.4 L372 83.0 L384 82.3 L396 81.4 L408 80.1 L420 78.4 L432 76.5 L444 74.3 L456 71.8 L468 69.1 L480 66.2 L492 63.2 L504 60.2 L516 57.2 L528 54.3 L540 51.7 L552 49.2 L564 47.2 L576 45.5 L588 44.2 L600 43.4 L612 43.1 L624 43.2 L636 43.9 L648 45.0 L660 46.5 L672 48.4 L684 50.6 L696 53.1 L708 55.7 L720 58.4 L732 61.2 L744 63.9 L756 66.6 L768 69.0 L780 71.3 L792 73.3 L804 75.0 L816 76.4 L828 77.5 L840 78.3 L852 78.9 L864 79.2 L876 79.4 L888 79.4 L900 79.4 L912 79.3 L924 79.3 L936 79.3 L948 79.5 L960 79.9 L972 80.5 L984 81.3 L996 82.3 L1008 83.6 L1020 85.1 L1032 86.8 L1044 88.7 L1056 90.6 L1068 92.6 L1080 94.6 L1092 96.5 L1104 98.2 L1116 99.7 L1128 100.9 L1140 101.7 L1152 102.2 L1164 102.2 L1176 101.8 L1188 100.9 L1200 99.6 L1212 97.8"/><path d="M0 108 L0 135.8 L12 135.6 L24 135.1 L36 134.1 L48 132.9 L60 131.4 L72 129.7 L84 127.8 L96 125.9 L108 124.0 L120 122.2 L132 120.5 L144 119.0 L156 117.6 L168 116.5 L180 115.7 L192 115.0 L204 114.6 L216 114.4 L228 114.3 L240 114.3 L252 114.4 L264 114.5 L276 114.6 L288 114.5 L300 114.3 L312 113.8 L324 113.1 L336 112.1 L348 110.9 L360 109.3 L372 107.4 L384 105.2 L396 102.8 L408 100.2 L420 97.5 L432 94.7 L444 91.8 L456 89.1 L468 86.4 L480 84.0 L492 81.8 L504 80.0 L516 78.6 L528 77.6 L540 77.1 L552 77.1 L564 77.5 L576 78.5 L588 79.8 L600 81.6 L612 83.8 L624 86.2 L636 88.9 L648 91.8 L660 94.7 L672 97.7 L684 100.6 L696 103.4 L708 105.9 L720 108.3 L732 110.3 L744 112.1 L756 113.6 L768 114.7 L780 115.5 L792 116.1 L804 116.4 L816 116.5 L828 116.5 L840 116.3 L852 116.2 L864 116.0 L876 116.0 L888 116.0 L900 116.2 L912 116.7 L924 117.3 L936 118.2 L948 119.3 L960 120.6 L972 122.0 L984 123.7 L996 125.4 L1008 127.1 L1020 128.8 L1032 130.4 L1044 131.9 L1056 133.1 L1068 134.1 L1080 134.6 L1092 134.8 L1104 134.6 L1116 134.0 L1128 132.8 L1140 131.3 L1152 129.3 L1164 126.9 L1176 124.1 L1188 121.1 L1200 117.8 L1212 114.4"/><path d="M0 142 L0 165.2 L12 163.2 L24 161.1 L36 159.0 L48 156.9 L60 154.8 L72 152.9 L84 151.2 L96 149.6 L108 148.4 L120 147.3 L132 146.5 L144 146.0 L156 145.6 L168 145.4 L180 145.4 L192 145.4 L204 145.4 L216 145.4 L228 145.3 L240 145.1 L252 144.6 L264 143.9 L276 143.0 L288 141.8 L300 140.3 L312 138.5 L324 136.4 L336 134.2 L348 131.7 L360 129.1 L372 126.5 L384 123.9 L396 121.3 L408 118.9 L420 116.8 L432 114.9 L444 113.3 L456 112.2 L468 111.5 L480 111.3 L492 111.5 L504 112.3 L516 113.5 L528 115.2 L540 117.2 L552 119.6 L564 122.3 L576 125.2 L588 128.3 L600 131.4 L612 134.5 L624 137.5 L636 140.4 L648 143.1 L660 145.5 L672 147.6 L684 149.4 L696 150.8 L708 151.9 L720 152.7 L732 153.2 L744 153.5 L756 153.5 L768 153.3 L780 153.1 L792 152.8 L804 152.5 L816 152.3 L828 152.2 L840 152.2 L852 152.5 L864 152.9 L876 153.6 L888 154.5 L900 155.5 L912 156.8 L924 158.2 L936 159.6 L948 161.1 L960 162.6 L972 163.9 L984 165.1 L996 166.1 L1008 166.8 L1020 167.1 L1032 167.0 L1044 166.6 L1056 165.7 L1068 164.4 L1080 162.6 L1092 160.4 L1104 157.9 L1116 155.0 L1128 151.9 L1140 148.5 L1152 145.0 L1164 141.5 L1176 138.0 L1188 134.6 L1200 131.4 L1212 128.5"/><path d="M0 176 L0 187.0 L12 184.9 L24 183.0 L36 181.3 L48 179.8 L60 178.7 L72 177.8 L84 177.1 L96 176.7 L108 176.4 L120 176.3 L132 176.3 L144 176.3 L156 176.3 L168 176.2 L180 176.0 L192 175.5 L204 174.9 L216 174.0 L228 172.9 L240 171.5 L252 169.8 L264 167.9 L276 165.8 L288 163.6 L300 161.2 L312 158.8 L324 156.4 L336 154.1 L348 151.9 L360 150.0 L372 148.4 L384 147.1 L396 146.3 L408 145.9 L420 146.0 L432 146.5 L444 147.5 L456 149.0 L468 150.9 L480 153.2 L492 155.8 L504 158.7 L516 161.8 L528 165.1 L540 168.3 L552 171.5 L564 174.7 L576 177.6 L588 180.3 L600 182.8 L612 184.9 L624 186.6 L636 188.1 L648 189.1 L660 189.8 L672 190.2 L684 190.4 L696 190.3 L708 190.0 L720 189.6 L732 189.1 L744 188.7 L756 188.3 L768 188.0 L780 187.8 L792 187.9 L804 188.1 L816 188.5 L828 189.2 L840 190.0 L852 191.0 L864 192.2 L876 193.4 L888 194.6 L900 195.8 L912 196.9 L924 197.9 L936 198.6 L948 199.0 L960 199.1 L972 198.9 L984 198.2 L996 197.1 L1008 195.6 L1020 193.7 L1032 191.3 L1044 188.7 L1056 185.7 L1068 182.5 L1080 179.1 L1092 175.6 L1104 172.1 L1116 168.6 L1128 165.3 L1140 162.2 L1152 159.3 L1164 156.8 L1176 154.7 L1188 152.9 L1200 151.7 L1212 150.8"/><path d="M0 210 L0 209.8 L12 208.8 L24 208.1 L36 207.6 L48 207.3 L60 207.2 L72 207.1 L84 207.2 L96 207.2 L108 207.1 L120 207.0 L132 206.6 L144 206.1 L156 205.3 L168 204.3 L180 203.0 L192 201.5 L204 199.8 L216 197.9 L228 195.8 L240 193.7 L252 191.5 L264 189.3 L276 187.3 L288 185.4 L300 183.8 L312 182.4 L324 181.5 L336 180.9 L348 180.8 L360 181.1 L372 181.9 L384 183.2 L396 184.9 L408 187.1 L420 189.6 L432 192.4 L444 195.5 L456 198.8 L468 202.1 L480 205.5 L492 208.8 L504 212.0 L516 215.0 L528 217.7 L540 220.1 L552 222.2 L564 223.9 L576 225.2 L588 226.2 L600 226.8 L612 227.1 L624 227.0 L636 226.8 L648 226.3 L660 225.8 L672 225.1 L684 224.5 L696 223.9 L708 223.4 L720 223.0 L732 222.8 L744 222.8 L756 223.0 L768 223.4 L780 224.0 L792 224.8 L804 225.7 L816 226.7 L828 227.7 L840 228.6 L852 229.5 L864 230.2 L876 230.7 L888 230.9 L900 230.8 L912 230.4 L924 229.5 L936 228.2 L948 226.6 L960 224.5 L972 222.1 L984 219.3 L996 216.3 L1008 213.1 L1020 209.7 L1032 206.2 L1044 202.7 L1056 199.3 L1068 196.1 L1080 193.1 L1092 190.4 L1104 188.0 L1116 186.1 L1128 184.6 L1140 183.5 L1152 182.9 L1164 182.7 L1176 183.0 L1188 183.7 L1200 184.7 L1212 186.0"/><path d="M0 244 L0 238.0 L12 238.0 L24 238.1 L36 238.2 L48 238.2 L60 238.1 L72 237.9 L84 237.5 L96 236.9 L108 236.0 L120 234.9 L132 233.6 L144 232.1 L156 230.4 L168 228.5 L180 226.6 L192 224.7 L204 222.8 L216 221.0 L228 219.4 L240 218.0 L252 216.9 L264 216.2 L276 216.0 L288 216.1 L300 216.7 L312 217.8 L324 219.3 L336 221.3 L348 223.6 L360 226.3 L372 229.3 L384 232.6 L396 235.9 L408 239.4 L420 242.8 L432 246.2 L444 249.4 L456 252.3 L468 255.0 L480 257.4 L492 259.4 L504 261.0 L516 262.2 L528 263.1 L540 263.5 L552 263.6 L564 263.4 L576 263.0 L588 262.3 L600 261.6 L612 260.7 L624 259.8 L636 259.0 L648 258.3 L660 257.7 L672 257.2 L684 257.0 L696 257.0 L708 257.2 L720 257.5 L732 258.1 L744 258.7 L756 259.5 L768 260.3 L780 261.0 L792 261.7 L804 262.2 L816 262.4 L828 262.5 L840 262.2 L852 261.6 L864 260.6 L876 259.2 L888 257.4 L900 255.2 L912 252.7 L924 249.9 L936 246.9 L948 243.6 L960 240.3 L972 236.9 L984 233.5 L996 230.2 L1008 227.1 L1020 224.2 L1032 221.7 L1044 219.6 L1056 217.8 L1068 216.6 L1080 215.7 L1092 215.4 L1104 215.5 L1116 216.0 L1128 217.0 L1140 218.2 L1152 219.8 L1164 221.6 L1176 223.5 L1188 225.6 L1200 227.6 L1212 229.6"/><path d="M0 278 L0 269.6 L12 269.5 L24 269.3 L36 268.8 L48 268.1 L60 267.2 L72 266.1 L84 264.8 L96 263.3 L108 261.7 L120 260.0 L132 258.3 L144 256.7 L156 255.2 L168 253.8 L180 252.7 L192 251.9 L204 251.5 L216 251.5 L228 251.9 L240 252.7 L252 254.0 L264 255.8 L276 257.9 L288 260.5 L300 263.3 L312 266.5 L324 269.8 L336 273.3 L348 276.8 L360 280.2 L372 283.6 L384 286.8 L396 289.7 L408 292.3 L420 294.6 L432 296.5 L444 298.0 L456 299.0 L468 299.7 L480 300.0 L492 299.9 L504 299.5 L516 298.8 L528 297.9 L540 296.9 L552 295.8 L564 294.7 L576 293.7 L588 292.7 L600 291.9 L612 291.2 L624 290.7 L636 290.5 L648 290.4 L660 290.6 L672 290.9 L684 291.3 L696 291.9 L708 292.4 L720 293.0 L732 293.4 L744 293.8 L756 293.9 L768 293.7 L780 293.3 L792 292.5 L804 291.4 L816 289.9 L828 288.1 L840 285.9 L852 283.4 L864 280.6 L876 277.5 L888 274.3 L900 271.0 L912 267.7 L924 264.4 L936 261.3 L948 258.4 L960 255.7 L972 253.4 L984 251.5 L996 250.0 L1008 249.0 L1020 248.4 L1032 248.3 L1044 248.7 L1056 249.5 L1068 250.7 L1080 252.3 L1092 254.1 L1104 256.2 L1116 258.4 L1128 260.7 L1140 263.0 L1152 265.2 L1164 267.3 L1176 269.3 L1188 271.0 L1200 272.5 L1212 273.8"/><path d="M0 312 L0 300.0 L12 299.1 L24 298.0 L36 296.7 L48 295.4 L60 293.9 L72 292.5 L84 291.1 L96 289.8 L108 288.8 L120 287.9 L132 287.4 L144 287.2 L156 287.4 L168 288.1 L180 289.1 L192 290.6 L204 292.5 L216 294.9 L228 297.6 L240 300.5 L252 303.8 L264 307.2 L276 310.7 L288 314.2 L300 317.7 L312 321.0 L324 324.1 L336 327.0 L348 329.5 L360 331.6 L372 333.4 L384 334.7 L396 335.5 L408 336.0 L420 336.1 L432 335.7 L444 335.1 L456 334.2 L468 333.1 L480 331.9 L492 330.5 L504 329.2 L516 327.9 L528 326.6 L540 325.6 L552 324.7 L564 324.0 L576 323.5 L588 323.2 L600 323.2 L612 323.3 L624 323.5 L636 323.8 L648 324.2 L660 324.6 L672 324.9 L684 325.1 L696 325.0 L708 324.8 L720 324.2 L732 323.4 L744 322.2 L756 320.7 L768 318.8 L780 316.6 L792 314.1 L804 311.3 L816 308.3 L828 305.2 L840 302.0 L852 298.8 L864 295.7 L876 292.7 L888 290.0 L900 287.6 L912 285.5 L924 283.8 L936 282.6 L948 281.8 L960 281.6 L972 281.8 L984 282.4 L996 283.5 L1008 285.0 L1020 286.9 L1032 289.0 L1044 291.3 L1056 293.7 L1068 296.3 L1080 298.8 L1092 301.2 L1104 303.5 L1116 305.6 L1128 307.5 L1140 309.2 L1152 310.6 L1164 311.7 L1176 312.5 L1188 313.1 L1200 313.5 L1212 313.7"/><path d="M0 346 L0 328.3 L12 327.1 L24 326.0 L36 325.0 L48 324.1 L60 323.6 L72 323.3 L84 323.3 L96 323.7 L108 324.6 L120 325.8 L132 327.5 L144 329.6 L156 332.0 L168 334.8 L180 337.9 L192 341.2 L204 344.6 L216 348.1 L228 351.6 L240 355.0 L252 358.3 L264 361.3 L276 364.0 L288 366.4 L300 368.4 L312 369.9 L324 371.1 L336 371.7 L348 371.9 L360 371.8 L372 371.2 L384 370.3 L396 369.2 L408 367.8 L420 366.3 L432 364.7 L444 363.1 L456 361.5 L468 360.1 L480 358.8 L492 357.7 L504 356.8 L516 356.1 L528 355.6 L540 355.3 L552 355.2 L564 355.3 L576 355.5 L588 355.7 L600 355.9 L612 356.1 L624 356.1 L636 356.0 L648 355.7 L660 355.1 L672 354.2 L684 352.9 L696 351.4 L708 349.5 L720 347.3 L732 344.9 L744 342.2 L756 339.3 L768 336.3 L780 333.2 L792 330.2 L804 327.3 L816 324.5 L828 322.0 L840 319.8 L852 318.0 L864 316.6 L876 315.6 L888 315.2 L900 315.2 L912 315.7 L924 316.6 L936 318.0 L948 319.8 L960 321.9 L972 324.3 L984 326.8 L996 329.5 L1008 332.3 L1020 335.0 L1032 337.6 L1044 340.1 L1056 342.3 L1068 344.4 L1080 346.1 L1092 347.6 L1104 348.7 L1116 349.6 L1128 350.2 L1140 350.6 L1152 350.8 L1164 350.9 L1176 350.8 L1188 350.8 L1200 350.7 L1212 350.8"/><path d="M0 380 L0 359.6 L12 359.5 L24 359.7 L36 360.4 L48 361.4 L60 362.8 L72 364.6 L84 366.8 L96 369.3 L108 372.2 L120 375.3 L132 378.6 L144 382.0 L156 385.5 L168 389.0 L180 392.3 L192 395.4 L204 398.3 L216 400.9 L228 403.1 L240 404.9 L252 406.2 L264 407.1 L276 407.5 L288 407.5 L300 407.0 L312 406.2 L324 405.1 L336 403.6 L348 402.0 L360 400.2 L372 398.4 L384 396.5 L396 394.8 L408 393.1 L420 391.5 L432 390.2 L444 389.1 L456 388.2 L468 387.5 L480 387.1 L492 386.9 L504 386.8 L516 386.8 L528 386.9 L540 387.0 L552 387.1 L564 387.1 L576 386.9 L588 386.5 L600 385.9 L612 384.9 L624 383.7 L636 382.2 L648 380.3 L660 378.2 L672 375.9 L684 373.3 L696 370.5 L708 367.7 L720 364.8 L732 362.0 L744 359.2 L756 356.7 L768 354.5 L780 352.5 L792 351.0 L804 349.8 L816 349.2 L828 349.0 L840 349.3 L852 350.1 L864 351.3 L876 353.0 L888 355.1 L900 357.4 L912 360.0 L924 362.8 L936 365.7 L948 368.6 L960 371.5 L972 374.3 L984 376.9 L996 379.3 L1008 381.4 L1020 383.2 L1032 384.7 L1044 385.9 L1056 386.8 L1068 387.4 L1080 387.8 L1092 387.9 L1104 387.9 L1116 387.8 L1128 387.7 L1140 387.6 L1152 387.5 L1164 387.6 L1176 387.8 L1188 388.2 L1200 388.8 L1212 389.7"/><path d="M0 414 L0 399.9 L12 401.8 L24 404.1 L36 406.7 L48 409.6 L60 412.7 L72 416.0 L84 419.4 L96 422.8 L108 426.1 L120 429.3 L132 432.3 L144 435.0 L156 437.4 L168 439.4 L180 441.0 L192 442.0 L204 442.7 L216 442.8 L228 442.5 L240 441.8 L252 440.7 L264 439.3 L276 437.6 L288 435.7 L300 433.7 L312 431.6 L324 429.5 L336 427.5 L348 425.6 L360 423.8 L372 422.3 L384 421.0 L396 420.0 L408 419.1 L420 418.6 L432 418.2 L444 418.0 L456 417.9 L468 418.0 L480 418.0 L492 418.0 L504 417.9 L516 417.7 L528 417.3 L540 416.7 L552 415.8 L564 414.6 L576 413.1 L588 411.4 L600 409.4 L612 407.1 L624 404.7 L636 402.1 L648 399.4 L660 396.7 L672 394.1 L684 391.6 L696 389.4 L708 387.4 L720 385.7 L732 384.4 L744 383.6 L756 383.2 L768 383.3 L780 383.9 L792 385.0 L804 386.5 L816 388.5 L828 390.8 L840 393.4 L852 396.2 L864 399.2 L876 402.3 L888 405.4 L900 408.4 L912 411.3 L924 414.0 L936 416.4 L948 418.6 L960 420.4 L972 422.0 L984 423.1 L996 424.0 L1008 424.6 L1020 424.9 L1032 425.0 L1044 424.9 L1056 424.7 L1068 424.4 L1080 424.1 L1092 423.9 L1104 423.8 L1116 423.9 L1128 424.1 L1140 424.6 L1152 425.2 L1164 426.1 L1176 427.2 L1188 428.4 L1200 429.8 L1212 431.3"/><path d="M0 448 L0 450.0 L12 453.3 L24 456.5 L36 459.8 L48 463.1 L60 466.1 L72 468.9 L84 471.4 L96 473.6 L108 475.3 L120 476.6 L132 477.5 L144 477.8 L156 477.7 L168 477.1 L180 476.1 L192 474.8 L204 473.1 L216 471.1 L228 469.0 L240 466.7 L252 464.3 L264 462.0 L276 459.8 L288 457.7 L300 455.7 L312 454.0 L324 452.6 L336 451.4 L348 450.4 L360 449.8 L372 449.3 L384 449.0 L396 448.9 L408 448.9 L420 448.9 L432 448.9 L444 448.8 L456 448.6 L468 448.2 L480 447.6 L492 446.8 L504 445.7 L516 444.3 L528 442.7 L540 440.8 L552 438.7 L564 436.4 L576 434.0 L588 431.5 L600 429.1 L612 426.7 L624 424.5 L636 422.5 L648 420.7 L660 419.4 L672 418.4 L684 417.8 L696 417.8 L708 418.2 L720 419.0 L732 420.4 L744 422.2 L756 424.3 L768 426.9 L780 429.7 L792 432.7 L804 435.9 L816 439.1 L828 442.3 L840 445.5 L852 448.5 L864 451.2 L876 453.7 L888 455.9 L900 457.7 L912 459.2 L924 460.4 L936 461.2 L948 461.6 L960 461.8 L972 461.8 L984 461.6 L996 461.2 L1008 460.8 L1020 460.4 L1032 460.0 L1044 459.7 L1056 459.6 L1068 459.6 L1080 459.8 L1092 460.3 L1104 460.9 L1116 461.8 L1128 462.8 L1140 464.0 L1152 465.2 L1164 466.5 L1176 467.8 L1188 468.9 L1200 470.0 L1212 470.8"/><path d="M0 482 L0 502.6 L12 505.2 L24 507.4 L36 509.4 L48 510.9 L60 511.9 L72 512.4 L84 512.5 L96 512.1 L108 511.3 L120 510.0 L132 508.3 L144 506.3 L156 504.1 L168 501.7 L180 499.2 L192 496.6 L204 494.1 L216 491.6 L228 489.4 L240 487.3 L252 485.4 L264 483.8 L276 482.5 L288 481.5 L300 480.7 L312 480.2 L324 479.9 L336 479.8 L348 479.7 L360 479.7 L372 479.7 L384 479.7 L396 479.5 L408 479.2 L420 478.7 L432 478.0 L444 477.0 L456 475.7 L468 474.3 L480 472.5 L492 470.6 L504 468.5 L516 466.4 L528 464.1 L540 461.9 L552 459.8 L564 457.8 L576 456.1 L588 454.6 L600 453.5 L612 452.8 L624 452.6 L636 452.8 L648 453.4 L660 454.6 L672 456.2 L684 458.2 L696 460.6 L708 463.4 L720 466.4 L732 469.6 L744 472.9 L756 476.2 L768 479.5 L780 482.8 L792 485.8 L804 488.6 L816 491.0 L828 493.2 L840 495.0 L852 496.4 L864 497.5 L876 498.2 L888 498.5 L900 498.6 L912 498.4 L924 498.0 L936 497.5 L948 496.9 L960 496.3 L972 495.7 L984 495.2 L996 494.9 L1008 494.7 L1020 494.7 L1032 494.9 L1044 495.3 L1056 495.9 L1068 496.7 L1080 497.6 L1092 498.6 L1104 499.7 L1116 500.7 L1128 501.6 L1140 502.4 L1152 503.0 L1164 503.3 L1176 503.3 L1188 503.0 L1200 502.2 L1212 501.1"/></svg>
+<div class="wrap">
+<div>
+<h1>Md. <em>Abdullah</em>-Al Mamun</h1>
+<p class="role">Data Scientist &amp; Researcher in Salo, Finland</p>
+<p class="fields">Machine learning · Deep learning · Explainable AI</p>
+<div class="links"><a href="https://scholar.google.com/citations?user=6iTitIQAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://github.com/Abdullah-TU" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/md-abdullah-al-mamun-a23416b8/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+<img src="https://avatars.githubusercontent.com/u/16822543?v=4" alt="Md. Abdullah-Al Mamun">
+</div>
+</header>
+<section id="education"><div class="wrap"><h2>Education</h2><div class="edu"><article><div class="big">2024</div><h3>M.Sc. Computing Sciences — Data Science</h3><p class="where">Tampere University, Finland</p><p>Pattern Recognition &amp; ML (5/5) · Data Mining (5/5) · ML Algorithms (5/5) · Dimensionality Reduction (4/5) · Statistical Inference (4/5)</p></article><article><div class="big">2017</div><h3>B.Sc. Information Technology — Software Engineering</h3><p class="where">Metropolia University of Applied Sciences, Finland</p><p>Advanced Programming (Python, Java) · Software Engineering · Web Development · Android App Development</p></article><article><div class="big">2010</div><h3>B.Sc. Biotechnology &amp; Genetic Engineering</h3><p class="where">Mawlana Bhashani University, Bangladesh</p><p>Molecular Biology · Bioinformatics · Biostatistics · Biochemistry · Genetics</p></article></div></div></section>
+<section id="skills" class="alt"><div class="wrap"><h2>Skills</h2><div class="row"><h3>Programming Languages</h3><ul><li>Python</li><li>R</li><li>Java</li><li>JavaScript</li><li>SQL</li></ul></div><div class="row"><h3>ML / DL Frameworks</h3><ul><li>PyTorch</li><li>TensorFlow</li><li>Scikit-learn</li><li>NumPy / Pandas</li><li>XGBoost / CatBoost</li></ul></div><div class="row"><h3>Deep Learning</h3><ul><li>CNNs / RNNs</li><li>NLP</li><li>Computer Vision</li><li>Transfer Learning</li><li>Reinforcement Learning</li></ul></div><div class="row"><h3>XAI &amp; Analytics</h3><ul><li>XAI / SHAP</li><li>Power BI</li><li>Web Scraping</li><li>Unit Testing</li></ul></div><div class="row"><h3>GIS &amp; Spatial</h3><ul><li>QGIS</li><li>GIS Mapping</li></ul></div><div class="row"><h3>Tools &amp; Cloud</h3><ul><li>Microsoft Azure</li><li>Git / GitHub</li><li>SQL / PostgreSQL</li><li>MongoDB</li><li>Android Dev</li></ul></div></div></section>
+<section id="publications"><div class="wrap"><h2>Research</h2>
+<div class="overview"><div class="chart" role="img" aria-label="Papers per year, coloured by topic"><div class="col"><div class="stack"><i class=water></i><i class=water></i></div><b>2024</b></div><div class="col"><div class="stack"><i class=coast></i></div><b>2025</b></div><div class="col"><div class="stack"><i class=coast></i><i class=flood></i><i class=flood></i><i class=flood></i><i class=water></i><i class=water></i><i class=water></i></div><b>2026</b></div><div class="col"><div class="stack"><i class=coast></i></div><b>2027</b></div></div><div class="filters"><button class="on" data-f="all">All</button><button data-f="water"><i class="water"></i>Water and groundwater <small>5</small></button><button data-f="flood"><i class="flood"></i>Floods and climate <small>3</small></button><button data-f="coast"><i class="coast"></i>Coasts and pollution <small>3</small></button></div></div>
+<details class="paper coast" data-t="coast"><summary><span class="yr">2027</span><span><span class="ttl">Natural radionuclide levels and spatial variability in Bay of Bengal coastal sands: Source apportionment and probabilistic radiological risk assessment.</span><span class="meta"><em>Marine Pollution Bulletin</em> · Q1 · <strong>Mamun M.A.</strong>, Siddique M.A.B., Uddin M.R., Mallick J., Islam A.R.M.T.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Writing – original draft, Visualization, Software, Methodology, Investigation.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">Naturally occurring radionuclides in coastal beach sands pose pivotal radiological risks to human populations; however, source-resolved probabilistic assessments remain limited for the Bay of Bengal (BoB) coast. This study quantified ²²⁶Ra, ²³²Th, and ⁴⁰K in 102 beach sand samples from six BoB beaches using high-purity germanium (HPGe) gamma spectrometry. Mean activity concentrations of ²²⁶Ra (89.49 Bq kg⁻¹), ²³²Th (123.34 Bq kg⁻¹), and ⁴⁰K (680.26 Bq kg⁻¹) exceeded UNSCEAR global averages, indicating moderate but spatially heterogeneous geogenic enrichment. Positive matrix factorization inferred two dominant geogenic sources including a heavy-mineral placer source and K-rich silicate source. Unsupervised hierarchical clustering independently reproduced beach groupings without spatial inputs, providing complementary evidence of beach-specific radionuclide patterns. 1D and 2D Monte-Carlo simulations (MCS) were applied to quantify excess lifetime cancer risk (ELCR) across adults, children, and fishermen. Sensitivity analysis identified ²³²Th as the principal variance driver (77.5%), followed by ²²⁶Ra (19.8%) and ⁴⁰K (2.3%), forming the basis for separating spatial variability from parameter uncertainty in the probabilistic model. The 2D MCS revealed that fishermen experience the highest exposure vulnerability, with 33.7% of outcomes exceeding the unacceptable threshold (&gt;10 × 10⁻⁴), compared with 12.3% for adults and negligible exceedance for children. Source-resolved attribution indicated comparable contributions from placer and feldspar–marine sources for the population, with placer dominance in occupational exposure scenarios. The nested simulation provides conditional distributions for geological and behavioral inputs and demonstrated sensitivity of tail estimates to outer-loop sample size (N<sub>OUT</sub> ≥ 3000). These findings provide a structured approach for assessing radiological risk in complex coastal environments.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>²²⁶Ra, ²³²Th, and ⁴⁰K were quantified in 102 sand samples from six Bay of Bengal beaches.</li>
+<li>PMF resolved two geogenic sources: a heavy-mineral placer source and a K-rich silicate source.</li>
+<li>²³²Th was the main driver of risk variance (77.5%), followed by ²²⁶Ra (19.8%) and ⁴⁰K (2.3%).</li>
+<li>2D Monte Carlo simulation showed 33.7% of fishermen and 12.3% of adult outcomes above the unacceptable risk threshold.</li>
+<li>Stable tail estimates required a large outer-loop sample size (N<sub>OUT</sub> ≥ 3000).</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1016/j.marpolbul.2026.120573" target="_blank">📄 doi:10.1016/j.marpolbul.2026.120573 ↗</a>
+</div>
+<div class="pub-body-right">
+<!-- Graphical abstract of the radionuclide paper -->
+<div class="pub-section-label">Graphical Abstract</div>
+<div class="pub-graphical-abstract">
+<img alt="Graphical Abstract radionuclide risk assessment" loading="lazy" src="https://raw.githubusercontent.com/Abdullah-TU/Images-for-Other-Files/main/Graphcial%20abstarct%20radionucl.%20final.png"/>
+</div>
+<div class="pub-img-caption">Fig. Graphical Abstract — Source-Specific Radiological Risk Assessment, Bay of Bengal Beach Sands</div>
+</div>
+<!-- Embedded PDF reader -->
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/11%20Natural%20radionuclide%20levels...pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/11%20Natural%20radionuclide%20levels...pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper flood" data-t="flood"><summary><span class="yr">2026</span><span><span class="ttl">Decoding flood resilience in riverine Bangladesh: A concordance–discordance framework integrating AHP–TOPSIS and PROMETHEE II.</span><span class="meta"><em>Ecohydrology &amp; Hydrobiology</em> · Q1 · <strong>Mamun M.A.</strong>, Aktar M.N., Tasnuva A., Islam M.T., Mishra M., Islam A.R.M.T.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Conceptualization, Methodology, Software, Visualization, Writing – original draft.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">Flood resilience assessment in riverine systems is characterized by methodological uncertainty arising from divergent multi-criteria decision analysis (MCDA) frameworks. This study presents the first systematic concordance–discordance analysis comparing Analytical Hierarchy Process–Technique for Order Preference by Similarity to an Ideal Solution (AHP–TOPSIS; distance-based) and Analytical Hierarchy Process–Preference Ranking Organization Method for Enrichment Evaluation II (AHP–PROMETHEE II; outranking-based) approaches for flood resilience mapping across 1000 spatial locations in northern riverine Bangladesh. A total of 56 multidimensional indicators were evaluated using identical AHP–derived weights (CR = 0.153). PROMETHEE II employed Type V preference functions with indifference and preference thresholds (q = 0.20σ, p = 0.60σ). A two-level validation system was used, which comprised concordance analysis and extensive robustness testing. There was high concordance in overall resilience rankings (p &lt; 0.001) and 62.0% of locations had the same resilience classification. However, large disparities in rank (mean = 112.3 positions; maximum = 464) and spatial randomness of disagreement (Global Moran I = -0.0099, p = 0.5541) demonstrated location-specific disagreements that could be used to prioritize intervention. Marked methodological contrasts were found in the robustness analysis. PROMETHEE II was found to have rank-reversal rates that were 80% lower and had a very high level of weight stability, whereas TOPSIS had 100% weight sensitivity, with all indicators. The indicator-level concordance of 96.4% was used to establish that 96.4% of the indicators were very highly correlated (Δρ &lt; 0.1) due to cumulative aggregation effects. TOPSIS offers computational simplicity suited to exploratory analysis where indicator weights are well-established and rank stability is a lesser concern, whereas PROMETHEE II's demonstrated robustness to weight uncertainty (rank-reversal and weight-sensitivity testing) makes it preferable when stakeholder-elicited weights carry inherent uncertainty and ranking stability is operationally critical, such as in high-stakes flood resilience planning.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>A concordance–discordance framework compares AHP–TOPSIS and AHP–PROMETHEE II for flood resilience mapping in riverine floodplains.</li>
+<li>Strong agreement was observed (Spearman’s ρ = 0.87), alongside substantial local rank divergences up to 464 positions.</li>
+<li>PROMETHEE II showed superior robustness, with ∼80% lower rank-reversal rates and near-perfect weight stability (ρ ≈ 0.99).</li>
+<li>TOPSIS rankings were highly sensitive to weight perturbations, with all indicators classified as highly sensitive.</li>
+<li>Multi-method MCDA is essential for robust flood resilience assessment and intervention prioritization.</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1016/j.ecohyd.2026.100812" target="_blank">📄 doi:10.1016/j.ecohyd.2026.100812 ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">Graphical Abstract</div>
+<div class="pub-graphical-abstract">
+<img alt="Graphical Abstract AHP-TOPSIS vs AHP-PROMETHEE II flood resilience" loading="lazy" src="https://raw.githubusercontent.com/Abdullah-TU/Images-for-Other-Files/main/Grahical_Abstract_topsis_promo.jpg"/>
+</div>
+<div class="pub-img-caption">Fig. Graphical Abstract — AHP–TOPSIS vs AHP–PROMETHEE II flood resilience, Kurigram District</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/10%20Decoding%20flood%20resilience..pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/10%20Decoding%20flood%20resilience..pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper water" data-t="water"><summary><span class="yr">2026</span><span><span class="ttl">Hybrid ensemble machine learning for groundwater level prediction in data-scarce northern Bangladesh.</span><span class="meta"><em>Urban Water Journal</em> · Q2 · <strong>Mamun M.A.</strong>, Aktar M.N., Mallick J., Alqadhi S., Islam A.R.M.T.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Conceptualization, Writing – review &amp; editing, Visualization, Software, Investigation, Data curation.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">Groundwater depletion threatens sustainable urban water supply in northern Bangladesh, where overextraction, land-use change, and climate variability accelerate groundwater level decline. This study proposes a hybrid ensemble machine learning framework to improve short-term groundwater-level prediction by incorporating hydro-meteorological and anthropogenic variables. Ten individual algorithms and six hybrid ensemble models were evaluated across eight observation wells in Rangpur and Dinajpur under contrasting hydrological conditions. Model performance was assessed using mean absolute error, root mean square error, coefficient of determination, and correlation metrics. The best-performing hybrid ensembles reliably offered the highest predictive accuracy and stability across all wells. In the test stage, the hybrid models achieved root mean square errors of 0.01–0.24 m and mean absolute errors of 0.01–0.21 m, with coefficients of determination ranging from 0.99 to 1.00. The proposed framework provides a robust data-driven tool for groundwater forecasting and supports sustainable urban water resource planning in data-scarce regions.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>Novel hybrid ensemble structures were developed for groundwater level prediction.</li>
+<li>Six hybrid models were tested across eight wells in northern Bangladesh.</li>
+<li>Best hybrids achieved test root mean square errors (RMSEs) of 0.01–0.24 m and R² values up to 1.00.</li>
+<li>Rainfall variability and abstraction drivers were key controls on groundwater decline.</li>
+<li>The framework supports reliable forecasting for sustainable urban water planning.</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1080/1573062X.2026.2649885" target="_blank">📄 doi:10.1080/1573062X.2026.2649885 ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">Predicted vs Actual GWL — Test Stage</div>
+<div class="pub-graphical-abstract">
+<img alt="Scatter plot predicted vs actual GWL" loading="lazy" src="https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/Fig.%204.jpg"/>
+</div>
+<div class="pub-img-caption">Fig. 4 — Predicted vs Actual Groundwater Level across 8 wells (6 hybrid models)</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/9%20Groundwater_level_Prediction.pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/9%20Groundwater_level_Prediction.pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper flood" data-t="flood"><summary><span class="yr">2026</span><span><span class="ttl">Living on the flood line: Constructing and validating a combined multidimensional resilience index for rural riverine floodplain communities.</span><span class="meta"><em>Science of the Total Environment</em> · Q1 · Islam A.R.M.T., <strong>Mamun M.A.</strong>, Tasnuva A., Aktar M.N., Mishra M., Mamun A.A., Moin M.J.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Writing – review &amp; editing, Visualization, Software, Investigation, Data curation.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">Resilience analysis is crucial for developing interventions that mitigate riverine flood risk in the context of global environmental change and sustainable development. Index-based assessment remains the dominant methodological approach for operationalizing and evaluating resilience. Nevertheless, current frameworks often rely on subjective indicators, lack statistical validation, and exhibit limited utility for environmental planning. This study proposes an integrated methodology that combines expert-based multi-criteria decision analysis, data-driven principal axis factoring, and Monte Carlo–based index construction with deep learning–enabled predictive validation, supported by spatially explicit, explainable artificial intelligence (XAI). Using 1000 georeferenced observations and 56 indicators spanning socio-cultural, economic, physical-infrastructural, organizational-institutional, hydraulic, and ecological domains for 49 unions in the Brahmaputra River Basin (Bangladesh), the triadic framework yields a fully validated Combined Multidimensional Resilience Index (CMRI) that offers a transparent, rigorous, and statistically robust characterization of community-level resilience. The CMRI reveals significant spatial differences: low-resilience conditions are heavily concentrated in northern floodplains (70% of low-resilience locations), whereas higher resilience is predominantly observed in central and southern unions (56%). The deep learning model (DR-DNN) demonstrates excellent predictive skill (AUC = 0.989; 87.8% accuracy), confirming the internal coherence and predictive learnability of resilience structures. SHAP-based explanations highlight hydraulic deficits, ecological degradation, and institutional weaknesses as primary drivers of vulnerability. In contrast, ecological integrity, institutional capacity, financial inclusion, and reduced social vulnerability emerge as key determinants of high resilience. The asymmetric vulnerability–resilience pathways indicate that addressing deficits alone is insufficient; targeted ecological restoration and institutional strengthening are required to raise resilience levels. By integrating rigorous quantitative modeling with interpretable XAI, this study advances flood-resilience assessment from a static diagnostic exercise to a dynamic, actionable, and context-sensitive decision-support framework, providing a scalable model for rural and transboundary riverine floodplain systems.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>A hybrid MCDA–CMRI–AI framework is developed to assess flood resilience</li>
+<li>Deep learning models (DR-DNN) achieve high predictive accuracy (AUC = 0.989)</li>
+<li>SHAP explainability reveals hydraulic deficits, ecological degradation, and institutional weaknesses as dominant vulnerability drivers</li>
+<li>High resilience is aided by ecological integrity, governance strength, financial inclusion, and reduced social vulnerability</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1016/j.scitotenv.2026.181581" target="_blank">📄 doi:10.1016/j.scitotenv.2026.181581 ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">Graphical Abstract</div>
+<div class="pub-graphical-abstract">
+<img alt="Graphical Abstract CMRI" loading="lazy" src="https://ars.els-cdn.com/content/image/1-s2.0-S004896972600241X-ga1_lrg.jpg"/>
+</div>
+<div class="pub-img-caption">Fig. Graphical Abstract — CMRI Framework</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/7%20Living%20on%20the%20Flood%20Line.pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/7%20Living%20on%20the%20Flood%20Line.pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper water" data-t="water"><summary><span class="yr">2026</span><span><span class="ttl">Explainable and physics-informed machine learning for seasonal water quality prediction in the monsoon-driven Padma River Basin, Bangladesh.</span><span class="meta"><em>Environmental Geochemistry &amp; Health</em> · Q1 · Islam A.R.M.T., <strong>Mamun M.A.</strong>, Uddin M.N., Sowrav S.F.F., Alam M.N.E., Khan S.R., Chowdhury M.H., Choudhury T.R.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Writing – review &amp; editing, Visualization, Software, Investigation, Data curation.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">River water quality in monsoon-driven subtropical basins exhibits strong seasonal variability driven by hydroclimatic forcing and increasing anthropogenic pressure, posing challenges for reliable assessment and management. Despite advances in water quality modeling, most Water Quality Index (WQI) prediction frameworks require extensive sampling and lack interpretability, limiting rapid baseline assessment during critical periods. This study develops the first integrated Explainable Artificial Intelligence (XAI) framework combining Machine Learning (ML), Deep Learning (DL), and Physics-Informed Neural Networks (PINNs) to predict, interpret, and spatially characterize seasonal water quality dynamics in the Padma River Basin, Bangladesh. Forty-four surface water samples collected during winter and monsoon seasons were evaluated using WQI assessment, explainable modeling, probabilistic uncertainty analysis, and spatial regionalization. Results show that seasonal variability dominates over spatial variability (p &lt; 0.0001), with winter low-flow conditions promoting solute concentration and localized degradation, while monsoon discharge drives basin-wide dilution and recovery. Model performance is strongly region-dependent: Deep Neural Networks achieve the highest accuracy in winter (R² = 0.98; RMSE = 1.16), whereas Ridge Regression and Voting Ensemble models perform more robustly during the monsoon (R² ≈ 0.97; RMSE ≈ 1.01). Explainable AI analysis identifies NO₃⁻ emerged as the dominant contaminant (24.0 ± 36.3 mg/L winter, 47.5 ± 68.7 mg/L monsoon, with isolated samples exceeding WHO limits), whereas pH and DO exhibit dual seasonal influences. PINN-based data augmentation improves model generalization under limited sampling while preserving hydrochemical consistency. Monte Carlo simulations quantify prediction uncertainty and reveal seasonal shifts in WQI probability distributions, while spatial autocorrelation analysis identifies localized winter degradation hotspots and widespread monsoon improvement. The proposed physics-informed and explainable AI framework enhances predictive reliability, interpretability, and decision relevance, offering a transferable approach for uncertainty-aware water quality assessment and adaptive management in monsoon-affected, data-limited river basins.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>Seasonal variability dominated water quality dynamics (<strong>p &lt; 0.0001</strong>)</li>
+<li><strong>DNN</strong> performed best in winter (R² ≈ 0.98)</li>
+<li><strong>NO₃⁻</strong> emerged as dominant contaminant with episodic WHO exceedance</li>
+<li><strong>PINN-based augmentation</strong> improved prediction stability under limited sampling</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1007/s10653-026-03031-z" target="_blank">📄 doi:10.1007/s10653-026-03031-z ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">Graphical Abstract</div>
+<div class="pub-graphical-abstract">
+<img alt="Graphical Abstract WQI" loading="lazy" src="https://github.com/Abdullah-TU/Images-for-Other-Files/blob/main/Grahical%20Abstract%2C%20WQI%20Prediction.jpg?raw=true"/>
+</div>
+<div class="pub-img-caption">Fig. Graphical Abstract — WQI Prediction Framework</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/6%20Explainable%20and%20physics%E2%80%91informed%20ML....pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/6%20Explainable%20and%20physics%E2%80%91informed%20ML....pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper water" data-t="water"><summary><span class="yr">2026</span><span><span class="ttl">Hybrid data-driven framework for interpretable prediction of nitrate and sulfate risks in coastal aquifers.</span><span class="meta"><em>Science of the Total Environment</em> · Q1 · <strong>Mamun M.A.</strong>, Aktar M.N., Uddin M.N., Chowdhury M.H., Islam M.S., Rahman M.S., Uddin M.R., Hossain M.J., Zahid A., Senapathi V., Islam A.R.M.T.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Writing – original draft, Visualization, Software, Formal analysis, Conceptualization.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">Coastal aquifers in southern Bangladesh are increasingly threatened by groundwater overexploitation, saltwater intrusion, and diffuse contamination, posing serious risks to safe water supply. While earlier studies have primarily examined salinity and overall water quality degradation, the spatial dynamics and controlling factors of nitrate (NO₃⁻) and sulfate (SO₄²⁻) contamination remain poorly constrained. This study introduces a novel explainable artificial intelligence (XAI) framework that integrates Conditional Inference Trees (CIT), Multiple Correspondence Analysis (MCA), and advanced machine learning (ML) algorithms to predict NO₃⁻ and SO₄²⁻ concentrations and elucidate their governing hydrogeochemical mechanisms. A total of 590 groundwater samples and 11 hydrochemical and environmental predictors were analyzed using CatBoost, Gradient Boosting Regression (GBR), and Artificial Neural Network (ANN) models. The tree-based CatBoost and GBR models were used for structured learning, while ANN captured complex non-linear dependencies, enabling a robust comparative assessment. Results show that saltwater intrusion and domestic wastewater discharge are the dominant drivers of SO₄²⁻ enrichment, whereas agricultural fertilizer inputs and salinity gradients control NO₃⁻ variability. SHAP-based interpretability analysis identified salinity, Ca²⁺, and Na⁺ as the key predictors for SO₄²⁻, and salinity and K⁺ for NO₃⁻. MCA delineated contamination hotspots linked to anthropogenic activities and hydrogeochemical interactions. Learning curve analysis confirmed stable model performance without overfitting, while baseline model comparisons demonstrated that the proposed CatBoost and ANN frameworks achieved up to 4.5× higher predictive accuracy, underscoring their robustness and generalization capability. This study presents one of the first XAI-driven evaluations of NO₃⁻ and SO₄²⁻ contamination in coastal Bangladesh. By coupling interpretability with predictive modeling, it advances the understanding of multi-source groundwater contamination processes and provides a transferable decision-support framework for sustainable groundwater management in vulnerable coastal environments.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>Domestic wastewater and saltwater intrusion mainly facilitated an increase in SO₄²⁻.</li>
+<li>Agro-fertilizers and salinity increased NO₃⁻ content in groundwater.</li>
+<li>The CatBoost (ANN) model showed optimal predictive performance for sulfate (nitrate).</li>
+<li>Ca²⁺, Na⁺, and K⁺ are the primary drivers of elevated SO₄²⁻ and NO₃⁻ concentrations.</li>
+<li>Hotspots for SO₄²⁻ and NO₃⁻ contamination are affected by saltwater intrusion and agricultural practices.</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1016/j.scitotenv.2025.181190" target="_blank">📄 doi:10.1016/j.scitotenv.2025.181190 ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">Graphical Abstract</div>
+<div class="pub-graphical-abstract">
+<img alt="Graphical Abstract SO4 NO3" loading="lazy" src="https://raw.githubusercontent.com/Abdullah-TU/Images-for-Other-Files/main/Grahical-Abstract_SO4_NO3_final_3.jpg"/>
+</div>
+<div class="pub-img-caption">Fig. Graphical Abstract — Nitrate &amp; Sulfate Risk Framework</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/5%20Hybrid%20data-driven%20framework...pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/5%20Hybrid%20data-driven%20framework...pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper coast" data-t="coast"><summary><span class="yr">2026</span><span><span class="ttl">Tracing source footprints of heavy metal(oid)s in coastal soils using traditional statistical techniques and machine learning data-driven models.</span><span class="meta"><em>Marine Pollution Bulletin</em> · Q1 · Islam A.R.M.T., Varol M., Mallick J., <strong>Mamun M.A.</strong>, Mia M.Y., Siddique M.A.B., Islam M.S., Aktar M.N.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Methodology, Investigation, Formal analysis, Writing – review &amp; editing.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">Understanding the source tracing of heavy metal(oid)s (HMs) in coastal soils is paramount for efficient pollution control and safety measures. In the current study, traditional statistical techniques such as principal component analysis (PCA), principal coordinate analysis (PCoA) and machine learning data-driven models, including self-organizing maps (SOMs), conditional inference trees (CITs), ridge regression (RR) and SHapley Additive exPlanations (SHAP) were employed to detect and trace the sources of HMs in the soils along the northeast coast of Bangladesh. The concentrations of Pb (range: 11–44 mg/kg), Cd (range: 0.03–3.6 mg/kg), Mn (range: 199–981 mg/kg), and As (range: 0.13–13 mg/kg) exceeded the average shale values (ASV). This research found substantial spatial patterns of HM content and PCoA responsible for 75.46 % of total spatial variation. The SOM analysis identified natural sources for As, Ni, Fe, and Mn, and shipbreaking industry sources for Cu, Zn, and Pb in the study sites. The CIT showed that the effects of silt on soil Fe, Cd, and As, as well as the impact of soil pH on Mn and Ni, showed that these elements mostly came from geological processes. Furthermore, RR modeling provided high predictive performance for Pb, Zn, and Mn. The SHAP-based analysis quantified the importance of variables and identified potential physicochemical factors (soil pH, silt, and organic matter) that could contribute to the accumulation of HMs in soil. This paper integrates traditional and machine learning approaches to trace HM sources with a promise for future practice in other analogous areas, providing a theoretical basis for controlling soil HM contamination in coastal regions.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>PCoA is responsible for 75.46 % of total spatial variation.</li>
+<li>Geological processes based on CIT controlled the Mn and Ni levels.</li>
+<li>SOM indicated that Cu, Zn, and Pb were related to shipbreaking activity.</li>
+<li>pH, silt, and organic matter contribute to the accumulation of heavy metal(loid)s.</li>
+<li>RR modeling provided high predictive performance for Pb, Zn, and Mn.</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1016/j.marpolbul.2025.118701" target="_blank">📄 doi:10.1016/j.marpolbul.2025.118701 ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">SOM Component Planes &amp; Clustering</div>
+<div class="pub-graphical-abstract">
+<img alt="SOM component planes" loading="lazy" src="https://github.com/user-attachments/assets/a7eda584-ea12-494d-852d-19d6fdcef21f"/>
+</div>
+<div class="pub-img-caption">Fig. SOM component planes and clustering — heavy metals, coastal Bangladesh</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/3%20Tracing%20source%20footprints%20of%20heavy%20metal(oid)s%20...pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/3%20Tracing%20source%20footprints%20of%20heavy%20metal(oid)s%20...pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper flood" data-t="flood"><summary><span class="yr">2026</span><span><span class="ttl">Influence of climate drivers on extreme precipitation in Bangladesh: Spatiotemporal patterns and underlying mechanisms.</span><span class="meta"><em>International Journal of Climatology</em> · Q1 · Bushra A., <strong>Mamun M.A.</strong>, Islam A.R.M.T.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Software, Methodology, Formal analysis, Writing – review &amp; editing.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">This study investigates the spatiotemporal variability of extreme precipitation indices (EPIs) and their linkages with large-scale climate drivers in Bangladesh. Daily precipitation data from 20 meteorological stations for the period 1980–2017 were analysed using the Mann–Kendall trend test and Sen's slope estimator to detect trends and abrupt change points, and complemented by Mantel tests, Geo-Detector modelling, and partial wavelet coherence (PWC) analysis to examine climatic influences. Among the eight EPIs considered, consecutive dry days (CDD), annual maximum 5-day precipitation (RX5DAY), and the frequency of heavy rainfall days (R10 and R30) exhibited increasing trends, whereas consecutive wet days (CWD), the simple daily intensity index (SDII), annual total wet-day precipitation (PRCPTOT), and maximum 1-day precipitation (RX1DAY) showed declining tendencies. Mutation analyses indicated turning points in 1997 for CDD and in 2004 for R10 and R30, marking intensified dry spells and shifts in heavy rainfall occurrence, while declines in CWD, SDII, and RX1DAY originated around 1988. Spatially, precipitation frequency and intensity are highest in the northeastern and southeastern regions, particularly along the coastal belt. Mantel and Geo-Detector results identified the Indian Ocean Dipole (IOD), El NIÑO-Southern Oscillation (ENSO), Arctic Oscillation (AO), and SUNSPOT as key climatic drivers influencing monsoon dynamics and moisture transport from the Bay of Bengal. PWC analysis further revealed positive influences of ENSO on rainfall frequency and negative associations of the AO and SUNSPOT with precipitation intensity. These findings enhance understanding of hydroclimatic extremes in Bangladesh and provide a scientific basis for adaptive water resources management and flood risk mitigation.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>Spatiotemporal analysis of extreme precipitation drivers across Bangladesh</li>
+<li>Integration of climate indices with statistical and ML-based modelling</li>
+<li>Regional and seasonal variability in large-scale climate teleconnections</li>
+<li>Implications for flood risk and climate adaptation planning</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1002/joc.70362" target="_blank">📄 doi:10.1002/joc.70362 ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">Graphical Abstract</div>
+<div class="pub-graphical-abstract">
+<img alt="Graphical Abstract Climate Drivers Precipitation" loading="lazy" src="https://raw.githubusercontent.com/Abdullah-TU/Images-for-Other-Files/main/Grahical%20Abstract%2C%20precipitation.jpg"/>
+</div>
+<div class="pub-img-caption">Fig. Graphical Abstract — Climate Drivers &amp; Extreme Precipitation</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/8%20Influence%20of%20Climate%20Drivers...pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/8%20Influence%20of%20Climate%20Drivers...pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper coast" data-t="coast"><summary><span class="yr">2025</span><span><span class="ttl">First probabilistic radiological risk appraisal of Bay of Bengal beach sands: Explicit spatial hot-spot analysis.</span><span class="meta"><em>Marine Pollution Bulletin</em> · Q1 · Zesha J.H., <strong>Mamun M.A.</strong>, Islam A.R.M.T., Habib M.A., Khan R.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Writing – review &amp; editing, Software, Methodology, Formal analysis, Data curation.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">Coastal beach pollution caused by primordial radionuclides has emerged as a global environmental concern. This study presents the first integrated probabilistic–spatial framework for assessing radiological risk in the Bay of Bengal (BoB) beach sands. Twenty-two surface sediment samples (10–15 cm depth) from Darianagar, Himchari, and Nidania beaches along the BoB were analyzed using HPGe gamma spectrometry. Geometric mean (range) activity concentrations (Bq kg⁻¹) were 77.6 (15.1–1914.3) for ²²⁶Ra, 123.1 (8.12–1847.3) for ²³²Th, and 312.8 (122.4–562) for ⁴⁰K, exceeding global averages for ²²⁶Ra and ²³²Th by factors of 2.2 and 4.1 times, respectively. Principal component analysis (PCA) identified natural mineralogical controls, primarily monazite and K-feldspar rather than distinct anthropogenic sources, while Monte Carlo simulations revealed 95th-percentile radiological indices (Raeq, D_out, ELCR) exceeding international safety thresholds (8.5 × 10⁻⁴ to 23.3 × 10⁻⁴). Deterministic calculations yielded mean values higher than probabilistic medians, reflecting right-skewness. All radionuclide concentrations followed lognormal distributions, indicating significant spatial variability. Sensitivity analysis showed ²³²Th (∼75 %) as the primary contributors to total radiological risk. GIS-based spatial modeling delineated localized high-risk hotspots requiring restricted access, hazard signage, and periodic radiological monitoring. This study establishes benchmark data and a transferable methodological framework for coastal radiation surveillance and sustainable management, supporting evidence-based regulation of BoB and similar global beach systems.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>The first integrated PCA–GIS–Monte Carlo framework was developed to assess radiological risk in the beach sands of BoB.</li>
+<li>Activity concentrations of ²²⁶Ra and ²³²Th exceeded global averages by 2.2 and 4.1 times, respectively.</li>
+<li>PCA identified natural mineralogical sources as primary radionuclide drivers.</li>
+<li>Probabilistic modeling revealed risk indices exceeding international safety limits by 8–23×.</li>
+<li>²³²Th (75 %) and ²²⁶Ra (24 %) are the key contributors to radiological risk.</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1016/j.marpolbul.2025.118966" target="_blank">📄 doi:10.1016/j.marpolbul.2025.118966 ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">Study Area — Bay of Bengal, Bangladesh</div>
+<div class="pub-graphical-abstract">
+<img alt="Study area map Bay of Bengal" loading="lazy" src="https://raw.githubusercontent.com/Abdullah-TU/Images-for-Other-Files/main/Fig.%201%20Final.jpg"/>
+</div>
+<div class="pub-img-caption">Fig. 1 — Multi-scale geological and sampling framework, Bay of Bengal beaches</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/4%20First%20probabilistic%20radiological%20risk....pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/4%20First%20probabilistic%20radiological%20risk....pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper water" data-t="water"><summary><span class="yr">2024</span><span><span class="ttl">Optimizing coastal groundwater quality predictions: A novel data mining framework with cross-validation, bootstrapping, and entropy analysis.</span><span class="meta"><em>Journal of Contaminant Hydrology</em> · Q1 · Islam A.R.M.T., <strong>Mamun M.A.</strong>, Hasan M., Aktar M.N., Uddin M.N., Siddique M.A.B., Chowdhury M.H., Islam M.S., Bari A.B.M.M., Idris A.M., Senapathi V.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Writing – review &amp; editing, Methodology, Formal analysis, Data curation.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">Investigating the potential of novel data mining algorithms (DMAs) for modeling groundwater quality in coastal areas is an important requirement for groundwater resource management, especially in the coastal region of Bangladesh where groundwater is highly contaminated. In this work, the applicability of DMA, including Gaussian Process Regression (GPR), Bayesian Ridge Regression (BRR) and Artificial Neural Network (ANN), for predicting groundwater quality in coastal areas was investigated. The optuna-based optimized hyperparameter is proposed to improve the accuracy of the models, including optuna-GPR and optuna-BRR as benchmark models. Combined cross-validation (CV) and bootstrapping (B) methods were used to build six predictive models. The entropy-based coastal groundwater quality index (ECWQI) was converted into a normalized index (ECWQIn), which was divided into five classes from very poor to excellent. The self-organizing map (SOM), spatial autocorrelation and fuzzy logic model were used to identify spatial groundwater quality patterns based on 12 physicochemical variables collected from 67 groundwater wells. The SOM analysis identified four distinct spatial patterns, including EC-TDS-Cl⁻, MgpH, Ca²⁺K⁺NO₃⁻, and HCO₃⁻SO₄²⁻Na⁺F⁻. The results showed that both the ANN (CV) and ANN (B) models performed better than other optuna-based models during the test phase (RMSE = 0.041, MAE = 0.026, R² = 0.971, RAE = 0.15 = 21 and CC = 0.986) and (RMSE = 0.041, MAE = 0.025, R² = 0.969, RAE = 0.119 and CC = 0.975), respectively. SO₄²⁻, Cl⁻ and F⁻ played an important role in the prediction accuracy. F⁻ and SO₄²⁻ showed higher spatial autocorrelation, which affected groundwater quality degradation. In addition, the ANN (CV) and ANN (B) models showed a Gaussian distribution of model errors (small standard error, &lt;1 %), indicating the stability of the model. These results indicate the efficiency of the ANN model in predicting groundwater quality in coastal areas, which would help regional water managers in real-time monitoring and management of sustainable groundwater resources.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>The models ANN (CV) and ANN (B) outperformed other data mining approaches.</li>
+<li>The normalized ECWQI was adopted to interpret coastal groundwater quality areas.</li>
+<li>SO₄²⁻, Cl⁻, and F⁻ had a significant role in predictive accuracy.</li>
+<li>The Moran's I index for F⁻, and SO₄²⁻ demonstrate strong spatial autocorrelation and imply clustering of similar origins.</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1016/j.jconhyd.2024.104480" target="_blank">📄 doi:10.1016/j.jconhyd.2024.104480 ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">Graphical Abstract</div>
+<div class="pub-graphical-abstract">
+<img alt="Graphical Abstract coastal water quality" loading="lazy" src="https://github.com/user-attachments/assets/1543b729-6c2d-413d-aa55-9f12a57b3697"/>
+</div>
+<div class="pub-img-caption">Fig. Graphical Abstract — Coastal Groundwater Quality ML Framework</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/2%20Optimizing%20coastal%20groundwater%20quality%20predictions.pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/2%20Optimizing%20coastal%20groundwater%20quality%20predictions.pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details><details class="paper water" data-t="water"><summary><span class="yr">2024</span><span><span class="ttl">Predicting groundwater phosphate levels in coastal multi-aquifers: A geostatistical and data-driven approach.</span><span class="meta"><em>Science of the Total Environment</em> · Q1 · <strong>Mamun M.A.</strong>, Islam A.R.M.T., Aktar M.N., Uddin M.N., Islam M.S., Pal S.C., Islam A., Bari A.B.M.M., Idris A.M., Senapathi V.</span></span><span class="plus" aria-hidden="true"></span></summary><div class="body">
+<div class="pub-body-left">
+<div class="pub-section-label">My Contribution</div>
+<div class="pub-contribution"><strong>Writing – original draft, Software, Methodology, Formal analysis.</strong></div>
+<div class="pub-section-label">Abstract</div>
+<div class="pub-abstract">The groundwater (GW) resource plays a central role in securing water supply in the coastal region of Bangladesh and therefore the future sustainability of this valuable resource is crucial for the area. However, there is limited research on the driving factors and prediction of phosphate concentration in groundwater. In this work, geostatistical modeling, self-organizing maps (SOM) and data-driven algorithms were combined to determine the driving factors and predict GW phosphate content in coastal multi-aquifers in southern Bangladesh. The SOM analysis identified three distinct spatial patterns: K⁺Na⁺pH, Ca²⁺Mg²⁺NO₃⁻, and HCO₃⁻SO₄²⁻PO₄³⁻F⁻. Four data-driven algorithms, including CatBoost, Gradient Boosting Machine (GBM), Long Short-Term Memory (LSTM), and Support Vector Regression (SVR) were used to predict phosphate concentration in GW using 380 samples and 15 prediction parameters. Forecasting accuracy was evaluated using RMSE, R², RAE, CC, and MAE. Phosphate dissolution and saltwater intrusion, along with phosphorus fertilizers, increase PO₄³⁻ content in GW. Using input parameters selected by multicollinearity and SOM, the CatBoost model showed exceptional performance in both training (RMSE = 0.002, MAE = 0.001, R² = 0.999, RAE = 0.057, CC = 1.00) and testing (RMSE = 0.001, MAE = 0.002, R² = 0.989, RAE = 0.057, CC = 0.998). Na⁺, K⁺, and Mg²⁺ significantly influenced prediction accuracy. The uncertainty study revealed a low standard error for the CatBoost model, indicating robustness and consistency. Semi-variogram models confirmed that the most influential attributes showed weak dependence, suggesting that agricultural runoff increases the heterogeneity of PO₄³⁻ distribution in GW. These findings are crucial for developing conservation and strategic plans for sustainable utilization of coastal GW resources.</div>
+<div class="pub-section-label">Key Highlights</div>
+<ul class="pub-highlights">
+<li>A dataset of 15 hydrochemical parameters from 380 wells was presented.</li>
+<li>SOM and multicollinearity testing enhanced ML model performance in coastal aquifers.</li>
+<li>CatBoost combined with geostatistics and SOM predicted PO₄³⁻ with high accuracy (R² = 0.99).</li>
+<li>Na⁺ and K⁺ showed high spatial autocorrelation, impacting PO₄³⁻ prediction.</li>
+</ul>
+<a class="pub-doi-link" href="https://doi.org/10.1016/j.scitotenv.2024.176024" target="_blank">📄 doi:10.1016/j.scitotenv.2024.176024 ↗</a>
+</div>
+<div class="pub-body-right">
+<div class="pub-section-label">Graphical Abstract</div>
+<div class="pub-graphical-abstract">
+<img alt="Graphical Abstract PO4" loading="lazy" src="https://raw.githubusercontent.com/Abdullah-TU/Images-for-Other-Files/main/Grahical_Abstract_PO4.jpg"/>
+</div>
+<div class="pub-img-caption">Fig. Graphical Abstract — Groundwater Phosphate Prediction</div>
+</div>
+<div>
+<div class="pub-section-label">📖 Read Full Paper</div>
+<iframe data-src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Portfolio/main/1%20Predicting%20groundwater%20phosphate%20levels%20in%20coastal%20multi-aquifers%20A.pdf" loading="lazy" title="Full paper">
+</iframe>
+<a href="https://github.com/Abdullah-TU/Portfolio/raw/main/1%20Predicting%20groundwater%20phosphate%20levels%20in%20coastal%20multi-aquifers%20A.pdf" target="_blank">
+                ↗ Open PDF in new tab
+              </a>
+</div>
+</div></details></div></section>
+<section id="experience" class="alt"><div class="wrap exp"><h2>Experience</h2><article><p class="when">May 2024 – Present</p><div><h3>Research Engagement &amp; Independent Research</h3><p class="where">Career Transition · Salo, Finland</p><ul><li>Collaborative research with international academic groups (Bangladesh, Finland)</li><li>Actively seeking research-oriented roles in machine learning and data science</li></ul></div></article><article><p class="when">March 2022 – June 2023</p><div><h3>Master&#x27;s Thesis Worker</h3><p class="where">Valmet Automotive EV Power Oy · Salo, Finland</p><ul><li>Evaluated and selected the best BI tool &amp; SPC software for the organization</li><li>Utilized Python, Power BI, and Excel for data analysis and visualization</li><li>Recommended Microsoft Power BI — successfully adopted company-wide</li></ul></div></article><article><p class="when">August 2021 – November 2023</p><div><h3>Laboratory &amp; Quality Operator</h3><p class="where">Valmet Automotive EV Power Oy · Salo, Finland</p><ul><li>Quality control for 48-volt battery packs — achieved 98% quality rate</li><li>Analyzed production line data in Excel, visualized insights in Power BI</li></ul></div></article></div></section>
+<section id="projects"><div class="wrap"><h2>Projects</h2><div class="cards"><a href="https://github.com/Abdullah-TU/Research-Publications" target="_blank" rel="noopener"><h3>Research &amp; Publications <span>↗</span></h3><p>Repository of all peer-reviewed publications, manus, and supplementary materials from environmental data science research.</p><p class="tags">XAI · Environmental ML</p></a><a href="https://github.com/Abdullah-TU/Deep-Learning-Projects" target="_blank" rel="noopener"><h3>Deep Learning Projects <span>↗</span></h3><p>CNNs, RNNs, GANs, LSTMs. Computer vision, NLP, and reinforcement learning experiments in PyTorch and TensorFlow.</p><p class="tags">PyTorch · CNNs · NLP</p></a><a href="https://github.com/Abdullah-TU/Machine-Learning-projects" target="_blank" rel="noopener"><h3>Classical ML Projects <span>↗</span></h3><p>Scikit-learn pipelines, ensemble methods, feature engineering, hyperparameter tuning, and model interpretability notebooks.</p><p class="tags">Scikit-learn · Ensemble</p></a><a href="https://github.com/Abdullah-TU/Graham-Defensive-Investor-Analyzer" target="_blank" rel="noopener"><h3>Graham Investor Analyzer <span>↗</span></h3><p>Python tool for Benjamin Graham&#x27;s defensive investor criteria — automated Piotroski F-Score and fundamental stock screening.</p><p class="tags">Python · Finance</p></a><a href="https://github.com/Abdullah-TU/Finnish-Language-Learning-App-Android" target="_blank" rel="noopener"><h3>Finnish Language Learning App <span>↗</span></h3><p>Android app for learning Finnish with 4000+ words, quizzes, and puzzles — built with Java.</p><p class="tags">Java · Android</p></a><a href="https://github.com/Abdullah-TU/Python" target="_blank" rel="noopener"><h3>Python Learning Repository <span>↗</span></h3><p>Comprehensive Python collection: data structures, OOP, file handling, JSON, library projects, and Jupyter notebooks.</p><p class="tags">Python · Jupyter</p></a></div></div></section>
+<section id="cv" class="alt"><div class="wrap"><h2>CV</h2><div class="cv"><a href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Resume/main/Curriculum%20vitae_Mamun%20(A).pdf" target="_blank" rel="noopener"><h3>Academic CV</h3><span>Open ↗</span></a><a href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https://raw.githubusercontent.com/Abdullah-TU/Resume/main/CV_Md%20Abdullah-Al-Mamun%20(en).pdf" target="_blank" rel="noopener"><h3>Professional / Technical CV</h3><span>Open ↗</span></a></div></div></section>
+<section id="hobby"><div class="wrap"><h2>Paintings</h2><div class="art"><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/Magnolia.jpg" alt="Magnolia" loading="lazy"><figcaption>Magnolia</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/Shimul.jpg" alt="Shimul" loading="lazy"><figcaption>Shimul</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/leppavara.jpg" alt="Leppävaara" loading="lazy"><figcaption>Leppävaara</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/baltic%20sea.jpg" alt="Baltic Sea" loading="lazy"><figcaption>Baltic Sea</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/Global%20warming.jpg" alt="Global Warming" loading="lazy"><figcaption>Global Warming</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/Talvi%20Suomessa.jpg" alt="Talvi Suomessa" loading="lazy"><figcaption>Talvi Suomessa</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/sunrise.jpg" alt="Sunrise" loading="lazy"><figcaption>Sunrise</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/snow.jpg" alt="Snow" loading="lazy"><figcaption>Snow</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/storm.jpg" alt="Storm" loading="lazy"><figcaption>Storm</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/leaves.jpg" alt="Leaves" loading="lazy"><figcaption>Leaves</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/fibo.jpg" alt="Fibo" loading="lazy"><figcaption>Fibo</figcaption></figure><figure><img src="https://github.com/Abdullah-TU/My-Paintings/raw/master/intuitive1.jpg" alt="Intuitive" loading="lazy"><figcaption>Intuitive</figcaption></figure></div><a class="more" href="https://github.com/Abdullah-TU/My-Paintings" target="_blank" rel="noopener">Full gallery ↗</a></div></section>
+<section id="bookshelf" class="alt"><div class="wrap"><h2>Reading</h2><div class="books"><img src="https://github.com/rasbt/machine-learning-book/raw/main/.other/cover_1.jpg" alt="Machine Learning with PyTorch and Scikit-Learn" title="Machine Learning with PyTorch and Scikit-Learn" loading="lazy"><img src="https://m.media-amazon.com/images/I/71kTjmpv38L._SY522_.jpg" alt="Data Science Projects with Python" title="Data Science Projects with Python" loading="lazy"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRVgz9qYOJvHsgNwNQTovXEaOb8OKPbT8XFg&amp;s" alt="Mastering PyTorch - Second Edition" title="Mastering PyTorch - Second Edition" loading="lazy"><img src="https://www.oreilly.com/covers/urn:orm:book:9781803231334/300w/" alt="Modern Computer Vision with PyTorch" title="Modern Computer Vision with PyTorch" loading="lazy"><img src="https://www.oreilly.com/covers/urn:orm:book:9781804619186/300w/" alt="Mastering NLP from Foundations to LLMs" title="Mastering NLP from Foundations to LLMs" loading="lazy"><img src="https://www.oreilly.com/covers/urn:orm:book:9781800565791/300w/" alt="Transformers for Natural Language Processing" title="Transformers for Natural Language Processing" loading="lazy"><img src="https://www.oreilly.com/covers/urn:orm:book:9781837022014/300w/" alt="Generative AI with LangChain" title="Generative AI with LangChain" loading="lazy"><img src="https://www.oreilly.com/covers/urn:orm:book:9781836200918/300w/" alt="RAG-Driven Generative AI" title="RAG-Driven Generative AI" loading="lazy"><img src="https://www.oreilly.com/covers/urn:orm:book:9781836200079/300w/" alt="LLM Engineer&#x27;s Handbook" title="LLM Engineer&#x27;s Handbook" loading="lazy"><img src="https://www.oreilly.com/covers/urn:orm:book:9781835462317/300w/" alt="Building LLM Powered Applications" title="Building LLM Powered Applications" loading="lazy"><img src="https://www.oreilly.com/covers/urn:orm:book:9781803238753/300w/" alt="Building Agentic AI Systems" title="Building Agentic AI Systems" loading="lazy"><img src="https://www.oreilly.com/covers/urn:orm:book:9781835882948/300w/" alt="Learn Python Programming" title="Learn Python Programming" loading="lazy"></div></div></section>
+<footer id="contact"><div class="wrap"><h2>Contact</h2>
+<a class="mail" href="mailto:md.abdullah.al.mamun.tu@gmail.com">md.abdullah.al.mamun.tu@gmail.com</a>
+<p>Open to research collaborations, doctoral opportunities and data science roles.</p>
+<div class="links"><a href="https://github.com/Abdullah-TU" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/md-abdullah-al-mamun-a23416b8/" target="_blank" rel="noopener">LinkedIn</a><a href="https://scholar.google.com/citations?user=6iTitIQAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a href="https://orcid.org/0009-0001-6749-9171" target="_blank" rel="noopener">ORCID</a></div>
+</div></footer>
+<script>
+// Topic filter buttons: show only the papers of the chosen topic
+document.querySelectorAll('.filters button').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.filters button').forEach(function(x){x.classList.toggle('on',x===b)});
+    document.querySelectorAll('.paper').forEach(function(p){p.hidden=b.dataset.f!=='all'&&p.dataset.t!==b.dataset.f});
+  };
+});
+// Load a PDF reader only when its paper is opened, so the page stays fast
+document.querySelectorAll('.paper').forEach(function(p){
+  p.addEventListener('toggle',function(){
+    if(p.open)p.querySelectorAll('iframe[data-src]').forEach(function(f){f.src=f.dataset.src;f.removeAttribute('data-src')});
+  });
+});
+</script>
+</body>
+</html>
